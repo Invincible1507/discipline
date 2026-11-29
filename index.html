@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дисциплина RPG — Задачи, Привычки и Прокачка Персонажа</title>
-  <meta name="theme-color" content="#0b0f19" />
+  <title>Дисциплина — Задачи, Привычки и Развитие</title>
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAASXklEQVR4nO2de3BUVZ7HP/fRbdKPJE1eAiKDvDS8VJYqYQrLlccqs8qMgoggWkoEA6i18tCaxQci6FS5Dj7AR2AlIVEEAd2dKR11QAmOlqMoJbhQEBJMIJKkk5hnd+7tu3+056Y7hBicAbz39qcqla7b99m/7znnd37nd86VAoEMgwSORT7fN5Dg/JIQgMNJCMDhJATgcBICcDgJATichAAcTkIADichAIeTEIDDSQjA4SQE4HASAnA4CQE4nIQAHE5CAA4nIQCHkxCAw0kIwOEkBOBwHCsASZLM/+KzE1HP9w2cKyRJQlEUAHRdxzCiydDivyzLyLKMYRhEIhFzu92xtQAkSUKWZdOgmqaZ37lcLgzDQJIk87tIJGJ+L8sykiSh6/r5uPVzhm0FIAwvDOj1ernxxhsYPXo0v/pVf/r27cuGDa8xYsRwRo++ksrK4xw+fJiPPvqYnTt3Eg6HgY4mIlYcdkKy48QQUaoVRWHKlCnMnj2LL774OzNnziQjI8Pcr6iomJEjRzJixHBz286du6ipqSY9PYP8/PXs3r37fDzCOcN2TqBw6K6++mrefns7a9e+wLhxYxk0aDBfffU1uq7T1tZGJBLB7/ehae1EIhFCoRC6rnPo0CFGjx7Ntdf+K8XFm3jttf9mxIjhZnNiN2z3RIqiYBgG06dPY9SoUYTDYXRdZ9CggTQ2NmIYhunwRSKGaVhZltF1HZfLRZ8+fdB1HU3TmDDhWq666irzOLthuycSbfUzz/wXTU3NhEIhFEWhd+/etLeHaWhoIBQKASDLEpFItAVsbm7m5MmTpKamkpSUhCRJtLe3U1FRQVFRsW0dQlsKQFEUysrKKCkpQdM0wuEwPp8Pvz+F2tpaWlpaAOjXrx9paakANDY2UltbS1ZWJgD19fVomsabb26hpaXFrFnshu0EEEtBQQGhUIiqqioAsrOzaW5upqGhAYDk5GQ8Hg8A9fUNtLdr9OnTF4CTJ08SDAZ5443Nti39YFMB6LqOLMvs2fMJBw8epLq6BoBevQJomkZDww8AaFqHURsbG1FVhezsLDRNo6mpmd27Szhx4oRtSz/YVADQEQd4553/JRyOtv0XXnghXq+PpqYmAPx+H8nJyTQ1NdPS0oLP58Pr9VJWVo5hRNi8+U0A28YAwMYC0HUdSZJ47733aGpqory8nKSkJPx+H21tbYRCIXr16oXH46G+vg5ZlvH7/UiSRGVlBWVl5Xz11VemkOyKbQUgAkENDQ3s3buX778/ia7rpKWloaoq9fX1+Hw+XC4XdXX1JCcnEwgEaGxs5IcffmDnzl0Atuz6xWLrpxMl98MPPyQYDHL8+HH8fj9paWnU19ebQaNo85CN2+3myJEjtLS0smfPHgDbOn8C2wtAkiS+/fb/qKio4Nix7wAIBAI0N7fE7KebIeLa2iAHDx4iGAza2vkT2FoAgDnE+/XXX3PixAkikQiBQBq6rpmDRZIk4fF4aGxsJBis5eOPPwawvfHBAQIQzcDevV/9GARqJT09nZSUFGRZRlEUMjMzURSF2tpaysuPcfjwYVuPAMZi2+FggYjh19fXs2fPHrKyshg8eDBlZWWEw+2EQiGCwVo0Tefzzz/nL39534wjOKEGsL0AoKMWcLncfPrpp3z22WcAlJSUmI6gSBrJyEgHnFH9g0MEIPryS5Y8yKWXXtrtvu+88w67d5egKEpcBpFdsb0PAB1ZPUeOlKLrOu3t7ei6Hvcnho0PHjzkqCRR29cAkiShqiqhUIjvvvvO7NqJBFGB2Hbs2DHzc2zyqF2xbQ0gsoANwyAUCuHzefH5fGYiaFf7G4ZB//79SUpKIhQKYRgGqqraukawZU6gKL0Affv2YebMmUyfPo0+ffqcVgCA+V15eTmbN2/h9ddfp6am5pRz2gnbCUAYKiUlhfnz7+GOO+4gJSUF4BTjh8NhJEnC5XKZ22L3qampYcOG18jPz6e1tdWWIrCNAGLTtydNmsjjjz9Gv379ANA0DUVR4rp8siyzb98+PB4vgwYNNLeJ7yORCKoadZEOHTrE8uWP8Mknf0NRFFtNHLGFDxBr2KVLF7Nhw3r69euHpmldtuPCeA0NPxAM1sZtg2i3UVVVc8LIkCFD2Lz5DRYtWmjWAHbxCyzfC4hN116z5lmmTp1qxvdFCe6MMHZVVRUpKf5uz62qqhlIWrp0CX379uX3v/9PAFvUBJYXgAjYrFnzR6ZOnYqmaac1fGfa29uRZeUn9xNhYU3TmDXrNhRFYcmSpaiqavlgkaWbAGH8Bx/8D2666XdnZHyIlmCRIPpTJVnUBpqmceutM8jLu9f0LayMZQUgPPJf/3ocDzxw/88yRiSim/mBZ3JdTdN46KFljB59JbquW1oElhSACNq43W5Wr15ljvj9HMdMls/sGNHbkCSJlStXms6iVbGkAERX7LbbZjJgwABz+PZcXl/TNIYPH8bUqTfGdRmthiUFoOs6brebuXPvPm9z9kQtlJuba+kAkeUEIOL7Y8eOpX///udNAOI+hg3L4corr+hygMkKWE4Aop2fPHmiuZzL+UJc+9prr427NythOQGIqnb48BHnfc6+MPjIkSMAa84gspQARLvr8XgYOnTIea8BDMPAMAyGDh1q2SRSSwlAjNTpus77739gBmd0XT+nP75IJxdjDB999FHcYJOVsJQAhOM1Y8YMvvzyS2bNut388cUKH2dTCIZhmF1ORVHYuXMXt99+B/v3H2D27FmWdAQt1XkVJczn8/Lwww/xySd/o7CwkE2birjnnnsYM+ZfgFOHf/9RhOFVVUVRFD7//O+88sor6HqEvLx7GTv2KlavfiruHq2CpQQgEEmd48aNZdy4sXzwwYesWfMcgUAaCxcuYOjQocA/LoRYw6uqyuHDh3nuueepqanhrrvuYuLECUDUMRXLzlgNSwoAovl+7e3tKIrCxIkTmDhxAlu3vsXy5Y9wySWXkJd3LxdffDFw5kIQzqWiKKiqSmXlcZ5//nlKS0uZMWMGN998ExCfOCIWobAalvIBBIYRbedFN1Bk706bdjPFxUUMHDiQ++9/gBUrVlJXV2c6az2J1olcAkVRqKur46mnnmbRokUMHDiQ4uIibr75pjhfQIhK09rP6jOfLSwpgM4lWYwNiOHg3Ny5bNpUiMeTzN1357JmzXM0NzebDlpXjqJI7lAUhdbWVp5//gXuuutuXC4XBQUbyc2daw4Hx44AioGg9PT0s/zUZweLNgHxhMNh3G43gJmg4fV6Wbz4QWpqanjhhReZM+dObrjh37nzzjtwu90/Gjx6fCQSMY8vKipm+/YdDB8+jJdeWkd2dnbcecWgT+fcg6Sk5HPyrP9sLCmAtLQ0oKMkFxe/TmlpKQsW5J1isIyMDB577FEqKirIz1/P7NlzmDNnNpMnTzYXjJZlmb/+dScbN24kKyuLZ599Ji6hFDoMf/LkSV58cS3DhuVwyy23mPfg83nP2fP/M7GkAHr37h2Xvj1+/HiWL3+Ebdu289vfTuXuu+9iwIABQIcBL7roIh577FEOHPiWTZs28d13FTQ2NqIoCoWFhZSWHmXZsmXk5FwWd5ww/NGjRykoKOStt7ZRV1dHSUl0DQERnRSCsRqWEkBH4oURlwY+cOAlXHPNNezatYuNGwvYsmUr06ZNY+7cU4WQk3MZq1Y9SVlZGWvXrsPlcnPjjTdw++23x+0Xa/j8/A1s3brVXGBy0qRJ9O/f31yBJCqCSKd7tAaWmhcgSnx6ejp/+tP/0Lt3bzRNw+VysX37Du67736SkpJoa2sDogtBTp8+/RQhiDZ/8+Y3MQyDW2+dQTgcNtPBAcrKynj11fVs2bKF1tZWAPPcL7/8ElOmXE97ezsul4uKigp+85sbqKurA6wlAkv1AkR7XVNTw6JF98eUPoOJEyeQkpJCW1ubGbhpbW2loKCA666bwurVT/H999+jqqqZ5dva2mrOARTGr6qq4umn/8D110+hoKCA1tZW83xtbW0EAgGuvvrquCbovvvuJxgMWnJRCUsJQPTlBwwYQFpaGm+8sdkcDPL7/WzaVMCYMWPQNM300lVVpaWlhbVr1zF58nW8+uqr5rlkWUKSOmqWl19+hUmT/o0XXniRpqZm83hxvjFjxlBYuBGfz2tGCAsLC0lLS+Piiy82YwhWwlICEFRXV7Ny5QqOHDliruYViUS44oor2LZtK6tXryIjI8Pss6uqisvlIhgM8swzz9LWFg3bGgZmV7CtLcSzz/6R+vp6XC5XnOGzsrJYvXoV27ZtZdSoUWaUsKamluPHT/DEE09QXV394zkTNcBZQ/y4TU1NhMNh8vLupbKyMs4hNAyD2bNn8e67f45z7ETpjE4U7dpIqampZi0jwsdz5szh3Xf/bI72xTp+lZUVzJ8/j5aWZlpbWy1X+sFiAoCOlTsrK48TCAS47LJot02EhSVJQtM0srOzWbVqJTt2bGf8+PFxqeQi6BN/3qjxhD8wfvx4duzYxpNPPkFmZiaapsVdAyAnJ4fU1FSqqr4378FqWE4AAuG8dfWji1x9Xde58sorKC7exIgR0bStjIz0LgXg8XjMcO6oUSMpLt7E5ZdfHjfBtDPC6ROzixICOAeIGqCmptos1V0hBnSEAbOysgDIzMyM2Sf6JxAvi8jMzDTnAna3QogQYHNzs3lNq2E5AfwcJEkiNTX6ZpC+ffuedj/xsoiUlNQzMuaZzi76JWFZAZypty3GD0SOQFcMGNAfiL5YwilYTgDC8ElJSWd0XCAQrQEGDx7UpXgMw2DQoMEAZm1xpvdkRSwrgECgF9DzdjctLVqqk5M9pxwj2nIhqkCgZzWAOI+oXawoBMsKQLztq+cCiO6/ePFiM2ij6xF0Pdqvr6qqYtmyh37cN61H5xbfCwczMS/gLCO8fq/XS+/evc1tP3UMgM8XXQrmyJFS5s7NBUBVFVQ1mtlzzz3zOXr0KABer6fH9wNRx9Lj8XS7BN0vFUsJQHQBc3JyyMjI6FHsXXwfCKQB0RjBl1/u5fHHV3DBBRfgdl/AI488yt69e82+fq9ePWteRNQwMzPTzCOw2itmLJUPIJZyKy0tZf/+AwwbltPjFTq8Xq+ZQCrLMvn56xk6dCi6rnP48GFkWTb7/T6fr0f3I669f/8BjhwpteQLpiwlV9H+19bWMm/efBoaGn7yRxel2O/343a7zfl8kiRx8OBB8+UQ4txut9sUQHc1gBBjQ0MD8+bNt2QuAFhMAICZh19eXs7ChffFDQJ1h8fjITk5mrgpDC5eGh3bdns8yXg83ef3xQ4KLVx4H+Xl5eaIpNWwnACgIyN3165drFq12swJ6A6Px4PfH78moJjYEUtKSipJSRd0ey4xxLxq1Wp27drVo+v/UrGkAKBDBOvWvcSOHW+fds0+UdpVVe12UUiBz+czB5O6agLEdXfseJt1616y/FqBlhUAdLwjePHiJXzzzf7TlkTRPHSuAWIRxk5NTYk7pvP1VFXlm2/2s3jxEtOptDKWFoAwUigUIjc318zL61yti/1EiLc7505EGDsLQDh9wWCQ3NxcczKo1Zy+zlhaAICZnlVRUcmCBQvNbbGGEZ+76993F9aNXYlkwYKFVFRUWtbp64zlBQAdVXNJyR5WrHjitE1BT2L8ImDU1flXrHiCkpI9lnb6OmMLAUCHc5afv54tW7Z26ZyJ0t0dwgfofN4tW7aSn7/e8k5fZ2wjAOiIzD300MPs27fvlJLak3H+Xr06ZvmKkv/FF1+ydOkySy8IeTpsJQAR5QuHw8ybN/+UyRp+f0q3xwJxr5eRZZna2lry8haYqWVWd/o6YysBQNdOYecBoa6ct66GmSORCPPm3cvx48dt4/R1xnYCgHincPnyR8y3fni93i4TScU2MW9AhJsfffQxPvvsM1s5fZ2xpQCgw3nbuLGAoqJiZFkmOTk5ztixiNVBVNWFLMsUFRWzcWOB7Zy+zlhqdvCZEjuR4+23tzNkyBBGjrzcnMUjaoLYRJNvvtnHgQMHmDr1d2b/327tfiy2rQGgwynUNI28vIXU19d3Gw5OTU2lurqa+fPzbOv0dcbWNYBAdN/GjRtLRUUlx44d67IGGDjwErKzs833A9q13Y/FEQIAunT+TocVM3t+LrZuAmLp6YslnGR8cJAAoGdp204yPjhMAAlOJSEAh5MQgMNJCMDhJATgcBICcDgJATichAAcTkIADichAIeTEIDDSQjA4SQE4HASAnA4CQE4nIQAHE5CAA4nIQCHkxCAw0kIwOEkBOBw/h9otSrPhMpUqwAAAABJRU5ErkJggg==" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -19,50 +20,43 @@
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #0b0f19;
-      color: #f1f5f9;
+      background-color: #09090b;
+      color: #f4f4f5;
     }
-    .glass-card {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      backdrop-filter: blur(12px);
+    .surface-card {
+      background-color: #111114;
+      border: 1px solid #27272a;
     }
-    .stat-glow-intellect { box-shadow: 0 0 20px -6px rgba(56, 189, 248, 0.35); }
-    .stat-glow-discipline { box-shadow: 0 0 20px -6px rgba(167, 139, 250, 0.35); }
-    .stat-glow-sport { box-shadow: 0 0 20px -6px rgba(52, 211, 153, 0.35); }
-    .streak-flame {
-      animation: pulseFlame 2s infinite ease-in-out;
-    }
-    @keyframes pulseFlame {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+    .surface-inner {
+      background-color: #18181b;
+      border: 1px solid #27272a;
     }
     .tab-scroll::-webkit-scrollbar { display: none; }
     .tab-scroll { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body class="min-h-screen antialiased selection:bg-zinc-700 selection:text-white">
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-rose-500/30 shadow-2xl">
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 border border-zinc-700 shadow-2xl">
       <div class="flex items-center gap-3 mb-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center">
           <i data-lucide="alert-triangle" class="w-5 h-5"></i>
         </div>
-        <h3 class="text-lg font-bold text-white">Сбросить весь прогресс?</h3>
+        <h3 class="text-base font-semibold text-zinc-100">Сбросить весь прогресс?</h3>
       </div>
-      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
-        Характеристики персонажа (Интеллект, Дисциплина, Спорт) обнулятся до 0, а история и текущие списки вернутся к начальному состоянию.
+      <p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+        Все характеристики (Интеллект, его подразделы, Дисциплина и Спорт) обнулятся до 0, а история и списки вернутся к начальному состоянию.
       </p>
-      <div class="flex justify-end gap-3">
-        <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+      <div class="flex justify-end gap-2.5">
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">
           Отмена
         </button>
         <button id="confirm-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
-          Да, сбросить
+          Сбросить
         </button>
       </div>
     </div>
@@ -70,126 +64,129 @@
 
   <!-- App Container -->
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 pb-16">
-    <!-- Top Header & Character Mini-HUD -->
-    <header class="glass-card rounded-2xl p-4 sm:p-5 mb-5">
+    <!-- Top Header & Minimal Character HUD -->
+    <header class="surface-card rounded-2xl p-4 sm:p-5 mb-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-center gap-3.5">
-          <div id="header-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-indigo-400/30 flex items-center justify-center text-2xl shrink-0">
-            ⚔️
-          </div>
+          <img id="header-avatar-img" src="data:image/png;base64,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" alt="Иконка профиля" class="w-12 h-12 rounded-xl border border-zinc-700 object-cover shrink-0 bg-zinc-900" />
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="header-char-name" class="text-lg sm:text-xl font-bold text-white tracking-tight">Мой профиль</h1>
-              <span id="header-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <h1 id="header-char-name" class="text-base sm:text-lg font-semibold text-zinc-100 tracking-tight">Персонаж</h1>
+              <button id="header-edit-name-btn" type="button" class="p-1 rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 transition" title="Изменить имя персонажа">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <span id="header-level-badge" class="px-2 py-0.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">
                 Ур. 1 • Новичок
               </span>
             </div>
             <div class="flex items-center gap-3 mt-1.5">
-              <div class="w-32 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="header-xp-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-400 transition-all duration-500" style="width: 0%"></div>
+              <div class="w-32 sm:w-44 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="header-xp-bar" class="h-full bg-zinc-200 transition-all duration-500" style="width: 0%"></div>
               </div>
-              <span id="header-xp-text" class="text-xs text-slate-400 font-medium">0 / 100 XP</span>
+              <span id="header-xp-text" class="text-xs text-zinc-400 font-medium">0 / 100 XP</span>
             </div>
           </div>
         </div>
 
         <!-- 3 Core Stats Mini Pills -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25">
-            <span class="text-sm">🧠</span>
-            <span class="text-xs text-slate-300">Интеллект:</span>
-            <span id="hud-intellect" class="text-sm font-bold text-sky-400">0</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-inner">
+            <i data-lucide="brain" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span class="text-xs text-zinc-400">Интеллект:</span>
+            <span id="hud-intellect" class="text-xs font-bold text-zinc-100">0</span>
           </div>
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-500/10 border border-violet-500/25">
-            <span class="text-sm">🛡️</span>
-            <span class="text-xs text-slate-300">Дисциплина:</span>
-            <span id="hud-discipline" class="text-sm font-bold text-violet-400">0</span>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-inner">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-zinc-300"></i>
+            <span class="text-xs text-zinc-400">Дисциплина:</span>
+            <span id="hud-discipline" class="text-xs font-bold text-zinc-100">0</span>
           </div>
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-            <span class="text-sm">💪</span>
-            <span class="text-xs text-slate-300">Спорт:</span>
-            <span id="hud-sport" class="text-sm font-bold text-emerald-400">0</span>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-inner">
+            <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span class="text-xs text-zinc-400">Спорт:</span>
+            <span id="hud-sport" class="text-xs font-bold text-zinc-100">0</span>
           </div>
         </div>
       </div>
     </header>
 
     <!-- Navigation Tabs -->
-    <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto tab-scroll mb-6 p-1.5 glass-card rounded-2xl">
-      <button type="button" data-tab="tasks" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+    <nav class="flex items-center gap-1.5 overflow-x-auto tab-scroll mb-6 p-1.5 surface-card rounded-2xl">
+      <button type="button" data-tab="tasks" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition">
         <i data-lucide="check-square" class="w-4 h-4"></i>
         <span>Задачи</span>
       </button>
-      <button type="button" data-tab="habits" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" data-tab="habits" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition">
         <i data-lucide="flame" class="w-4 h-4"></i>
         <span>Привычки</span>
       </button>
-      <button type="button" data-tab="schedule" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" data-tab="schedule" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition">
         <i data-lucide="calendar-days" class="w-4 h-4"></i>
         <span>Расписание</span>
       </button>
-      <button type="button" data-tab="character" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
-        <i data-lucide="user-check" class="w-4 h-4"></i>
+      <button type="button" data-tab="character" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition">
+        <i data-lucide="user" class="w-4 h-4"></i>
         <span>Персонаж</span>
       </button>
     </nav>
 
     <!-- TAB 1: TASKS -->
     <section id="tab-tasks" class="tab-panel space-y-5">
-      <!-- Add Task Card -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5">
-        <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400"></i>
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-3 flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4 text-zinc-400"></i>
           Новая задача
         </h2>
         <form id="task-form" class="space-y-4">
           <div>
-            <label for="task-title" class="block text-xs font-medium text-slate-400 mb-1.5">Что нужно сделать?</label>
-            <input id="task-title" type="text" required placeholder="Например: Прочитать главу книги или сделать 50 отжиманий..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+            <label for="task-title" class="block text-xs font-medium text-zinc-400 mb-1.5">Название задачи</label>
+            <input id="task-title" type="text" required placeholder="Например: Решить 5 задач по матану или сделать пробежку..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition" />
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Difficulty Picker -->
             <div>
-              <span class="block text-xs font-medium text-slate-400 mb-1.5">Сложность и награда</span>
+              <span class="block text-xs font-medium text-zinc-400 mb-1.5">Сложность и баллы</span>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-diff="easy" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
-                  <div class="text-xs font-bold">Простая</div>
-                  <div class="text-[11px] opacity-80">+10 XP • +1 стат</div>
+                  <div class="text-xs font-semibold">Простая</div>
+                  <div class="text-[11px] text-zinc-400">+10 XP • +1</div>
                 </button>
                 <button type="button" data-diff="medium" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
-                  <div class="text-xs font-bold">Средняя</div>
-                  <div class="text-[11px] opacity-80">+25 XP • +3 стата</div>
+                  <div class="text-xs font-semibold">Средняя</div>
+                  <div class="text-[11px] text-zinc-400">+25 XP • +3</div>
                 </button>
                 <button type="button" data-diff="hard" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
-                  <div class="text-xs font-bold">Сложная</div>
-                  <div class="text-[11px] opacity-80">+50 XP • +6 статов</div>
+                  <div class="text-xs font-semibold">Сложная</div>
+                  <div class="text-[11px] text-zinc-400">+50 XP • +6</div>
                 </button>
               </div>
             </div>
 
-            <!-- Stat Picker -->
             <div>
-              <span class="block text-xs font-medium text-slate-400 mb-1.5">Какую характеристику качает?</span>
+              <span class="block text-xs font-medium text-zinc-400 mb-1.5">Характеристика</span>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-stat="intellect" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
-                  <div class="text-sm">🧠</div>
-                  <div class="text-xs font-semibold mt-0.5">Интеллект</div>
+                  <div class="flex justify-center mb-1"><i data-lucide="brain" class="w-4 h-4 text-sky-400"></i></div>
+                  <div class="text-xs font-medium">Интеллект</div>
                 </button>
                 <button type="button" data-stat="discipline" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
-                  <div class="text-sm">🛡️</div>
-                  <div class="text-xs font-semibold mt-0.5">Дисциплина</div>
+                  <div class="flex justify-center mb-1"><i data-lucide="shield" class="w-4 h-4 text-zinc-300"></i></div>
+                  <div class="text-xs font-medium">Дисциплина</div>
                 </button>
                 <button type="button" data-stat="sport" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
-                  <div class="text-sm">💪</div>
-                  <div class="text-xs font-semibold mt-0.5">Спорт</div>
+                  <div class="flex justify-center mb-1"><i data-lucide="dumbbell" class="w-4 h-4 text-emerald-400"></i></div>
+                  <div class="text-xs font-medium">Спорт</div>
                 </button>
               </div>
             </div>
           </div>
 
+          <div id="task-substat-wrap" class="hidden">
+            <label for="task-substat" class="block text-xs font-medium text-zinc-400 mb-1.5">Подраздел интеллекта (необязательно)</label>
+            <select id="task-substat" class="w-full sm:w-96 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500 transition"></select>
+          </div>
+
           <div class="flex justify-end">
-            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-semibold transition flex items-center justify-center gap-2">
               <i data-lucide="plus" class="w-4 h-4"></i>
               Добавить задачу
             </button>
@@ -197,95 +194,86 @@
         </form>
       </div>
 
-      <!-- Filters & Task List -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5">
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div class="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl w-fit">
-            <button type="button" data-filter="all" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Все</button>
-            <button type="button" data-filter="active" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Активные</button>
-            <button type="button" data-filter="done" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Выполненные</button>
+          <div class="flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800 w-fit">
+            <button type="button" data-filter="all" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Все</button>
+            <button type="button" data-filter="active" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Активные</button>
+            <button type="button" data-filter="done" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Выполненные</button>
           </div>
-          <div id="tasks-counter" class="text-xs text-slate-400 font-medium"></div>
+          <div id="tasks-counter" class="text-xs text-zinc-400 font-medium"></div>
         </div>
 
         <div id="tasks-list" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- TAB 2: HABITS (DUOLINGO STYLE) -->
+    <!-- TAB 2: HABITS -->
     <section id="tab-habits" class="tab-panel hidden space-y-5">
-      <!-- Duolingo Streak Banner -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/25 bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-orange-500/10">
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl streak-flame">
-              🔥
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
+              <i data-lucide="flame" class="w-5 h-5"></i>
             </div>
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-white">Ежедневные привычки</h2>
-              <p id="habits-today-summary" class="text-xs sm:text-sm text-amber-200/80 mt-0.5">Отмечайте привычки каждый день, чтобы растить серию!</p>
+              <h2 class="text-base font-semibold text-zinc-100">Ежедневные привычки</h2>
+              <p id="habits-today-summary" class="text-xs text-zinc-400 mt-0.5">Отмечайте привычки каждый день для поддержания серии.</p>
             </div>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div class="text-xs text-slate-400">Лучшая серия</div>
-              <div id="habits-best-streak" class="text-xl font-extrabold text-amber-400">0 дн.</div>
-            </div>
+          <div class="text-left sm:text-right">
+            <div class="text-xs text-zinc-500">Лучшая серия</div>
+            <div id="habits-best-streak" class="text-lg font-bold text-amber-400">0 дн.</div>
           </div>
         </div>
       </div>
 
-      <!-- Add Habit Form -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5">
-        <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-          Добавить привычку
-        </h3>
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
+        <h3 class="text-sm font-semibold text-zinc-100 mb-3">Добавить привычку</h3>
         <form id="habit-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-          <div class="sm:col-span-5">
-            <label for="habit-title" class="block text-xs font-medium text-slate-400 mb-1.5">Название привычки</label>
-            <input id="habit-title" type="text" required placeholder="Например: Зарядка 15 мин, Без сахара..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
+          <div class="sm:col-span-4">
+            <label for="habit-title" class="block text-xs font-medium text-zinc-400 mb-1.5">Название</label>
+            <input id="habit-title" type="text" required placeholder="Например: Зарядка 15 мин" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500" />
           </div>
           <div class="sm:col-span-3">
-            <label for="habit-stat" class="block text-xs font-medium text-slate-400 mb-1.5">Характеристика</label>
-            <select id="habit-stat" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-amber-500 transition">
-              <option value="discipline">🛡️ Дисциплина</option>
-              <option value="intellect">🧠 Интеллект</option>
-              <option value="sport">💪 Спорт</option>
+            <label for="habit-stat" class="block text-xs font-medium text-zinc-400 mb-1.5">Характеристика</label>
+            <select id="habit-stat" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <option value="discipline">Дисциплина</option>
+              <option value="intellect">Интеллект</option>
+              <option value="sport">Спорт</option>
             </select>
           </div>
+          <div id="habit-substat-wrap" class="sm:col-span-3 hidden">
+            <label for="habit-substat" class="block text-xs font-medium text-zinc-400 mb-1.5">Подраздел</label>
+            <select id="habit-substat" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"></select>
+          </div>
           <div class="sm:col-span-2">
-            <label for="habit-diff" class="block text-xs font-medium text-slate-400 mb-1.5">Сложность</label>
-            <select id="habit-diff" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+            <label for="habit-diff" class="block text-xs font-medium text-zinc-400 mb-1.5">Сложность</label>
+            <select id="habit-diff" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
               <option value="easy">Простая (+1)</option>
               <option value="medium">Средняя (+3)</option>
               <option value="hard">Сложная (+6)</option>
             </select>
           </div>
-          <div class="sm:col-span-2">
-            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">
+          <div class="sm:col-span-3 sm:col-start-10">
+            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-semibold transition">
               Добавить
             </button>
           </div>
         </form>
       </div>
 
-      <!-- Habits List -->
       <div id="habits-list" class="space-y-3"></div>
     </section>
 
     <!-- TAB 3: WEEKLY SCHEDULE -->
     <section id="tab-schedule" class="tab-panel hidden space-y-5">
-      <!-- Add Schedule Block -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5">
-        <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
-          <i data-lucide="clock" class="w-4 h-4 text-sky-400"></i>
-          Добавить в расписание
-        </h2>
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-3">Добавить в расписание</h2>
         <form id="schedule-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div class="sm:col-span-2">
-            <label for="sched-day" class="block text-xs font-medium text-slate-400 mb-1.5">День</label>
-            <select id="sched-day" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500">
+            <label for="sched-day" class="block text-xs font-medium text-zinc-400 mb-1.5">День</label>
+            <select id="sched-day" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
               <option value="0">Пн</option>
               <option value="1">Вт</option>
               <option value="2">Ср</option>
@@ -296,38 +284,41 @@
             </select>
           </div>
           <div class="sm:col-span-2">
-            <label for="sched-start" class="block text-xs font-medium text-slate-400 mb-1.5">Начало</label>
-            <input id="sched-start" type="time" required value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500" />
+            <label for="sched-start" class="block text-xs font-medium text-zinc-400 mb-1.5">Начало</label>
+            <input id="sched-start" type="time" required value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500" />
           </div>
           <div class="sm:col-span-2">
-            <label for="sched-end" class="block text-xs font-medium text-slate-400 mb-1.5">Конец</label>
-            <input id="sched-end" type="time" required value="10:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500" />
+            <label for="sched-end" class="block text-xs font-medium text-zinc-400 mb-1.5">Конец</label>
+            <input id="sched-end" type="time" required value="10:00" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500" />
           </div>
           <div class="sm:col-span-3">
-            <label for="sched-title" class="block text-xs font-medium text-slate-400 mb-1.5">Занятие / Блок</label>
-            <input id="sched-title" type="text" required placeholder="Например: Тренировка" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <label for="sched-title" class="block text-xs font-medium text-zinc-400 mb-1.5">Занятие</label>
+            <input id="sched-title" type="text" required placeholder="Например: Лекция по физике" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500" />
           </div>
           <div class="sm:col-span-3">
-            <label for="sched-stat" class="block text-xs font-medium text-slate-400 mb-1.5">Направление</label>
+            <label for="sched-stat" class="block text-xs font-medium text-zinc-400 mb-1.5">Направление</label>
             <div class="flex gap-2">
-              <select id="sched-stat" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500">
-                <option value="discipline">🛡️ Дисциплина</option>
-                <option value="intellect">🧠 Интеллект</option>
-                <option value="sport">💪 Спорт</option>
+              <select id="sched-stat" class="w-full px-2.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+                <option value="discipline">Дисциплина</option>
+                <option value="intellect">Интеллект</option>
+                <option value="sport">Спорт</option>
               </select>
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition shrink-0">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-semibold transition shrink-0">
                 +
               </button>
             </div>
           </div>
+          <div id="sched-substat-wrap" class="sm:col-span-6 hidden">
+            <label for="sched-substat" class="block text-xs font-medium text-zinc-400 mb-1.5">Подраздел интеллекта</label>
+            <select id="sched-substat" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"></select>
+          </div>
         </form>
       </div>
 
-      <!-- Day Switcher & View Toggle -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5">
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div id="schedule-days-bar" class="flex items-center gap-1.5 overflow-x-auto tab-scroll pb-1 sm:pb-0"></div>
-          <button id="toggle-week-view-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0">
+          <button id="toggle-week-view-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition shrink-0">
             Показать всю неделю
           </button>
         </div>
@@ -340,76 +331,80 @@
     <section id="tab-character" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Profile & Stats Card -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
             <div class="flex items-center gap-4">
-              <div id="char-big-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-indigo-400/30 flex items-center justify-center text-3xl">
-                ⚔️
-              </div>
-              <div>
+              <img id="char-big-avatar" src="data:image/png;base64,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" alt="Персонаж" class="w-16 h-16 rounded-2xl border border-zinc-700 object-cover bg-zinc-900 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <label for="char-name-input" class="block text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-1">Имя персонажа</label>
                 <div class="flex items-center gap-2">
-                  <input id="char-name-input" type="text" maxlength="28" class="bg-transparent border-b border-transparent hover:border-slate-700 focus:border-indigo-500 focus:outline-none text-lg font-bold text-white px-1 py-0.5 transition" value="Мой профиль" placeholder="Введите имя" />
+                  <input id="char-name-input" type="text" maxlength="28" placeholder="Введите имя персонажа..." class="w-full sm:w-56 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:outline-none text-sm font-semibold text-zinc-100 transition" value="Персонаж" />
+                  <button id="save-char-name-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 border border-zinc-700 transition shrink-0">
+                    Сохранить
+                  </button>
                 </div>
-                <div id="char-rank-text" class="text-xs text-indigo-300 font-medium mt-1">Уровень 1 • Новичок • Всего 0 XP</div>
+                <div id="char-rank-text" class="text-xs text-zinc-400 mt-1.5">Уровень 1 • Новичок • Всего 0 XP</div>
               </div>
-            </div>
-
-            <!-- Avatar Picker -->
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-avatar="⚔️" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">⚔️</button>
-              <button type="button" data-avatar="🧙‍♂️" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🧙‍♂️</button>
-              <button type="button" data-avatar="🏃" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🏃</button>
-              <button type="button" data-avatar="🥷" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🥷</button>
             </div>
           </div>
 
-          <!-- 3 Detailed Stat Bars -->
+          <!-- 3 Core Stats + Intellect Subsections -->
           <div class="space-y-4">
-            <div class="p-4 rounded-xl bg-slate-900/70 border border-sky-500/20 stat-glow-intellect">
-              <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">🧠</span>
-                  <span class="text-sm font-bold text-white">Интеллект</span>
+            <!-- INTELLECT + SUBSECTIONS -->
+            <div class="p-4 rounded-xl surface-inner space-y-3.5">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="brain" class="w-4 h-4 text-sky-400"></i>
+                    <span class="text-sm font-semibold text-zinc-100">Интеллект</span>
+                  </div>
+                  <span id="char-stat-intellect" class="text-base font-bold text-sky-400">0</span>
                 </div>
-                <span id="char-stat-intellect" class="text-lg font-extrabold text-sky-400">0</span>
+                <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                  <div id="char-bar-intellect" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+                </div>
               </div>
-              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                <div id="char-bar-intellect" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+
+              <!-- 5 Subsections -->
+              <div class="pt-2 border-t border-zinc-800/80 space-y-2.5">
+                <div class="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">Подразделы интеллекта</div>
+                <div id="intellect-substats-list" class="space-y-2"></div>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за обучение, чтение, аналитику и умственные задачи.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-900/70 border border-violet-500/20 stat-glow-discipline">
+            <!-- DISCIPLINE -->
+            <div class="p-4 rounded-xl surface-inner">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-lg">🛡️</span>
-                  <span class="text-sm font-bold text-white">Дисциплина</span>
+                  <i data-lucide="shield" class="w-4 h-4 text-zinc-300"></i>
+                  <span class="text-sm font-semibold text-zinc-100">Дисциплина</span>
                 </div>
-                <span id="char-stat-discipline" class="text-lg font-extrabold text-violet-400">0</span>
+                <span id="char-stat-discipline" class="text-base font-bold text-zinc-200">0</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                <div id="char-bar-discipline" class="h-full bg-violet-400 transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="char-bar-discipline" class="h-full bg-zinc-300 transition-all duration-500" style="width: 0%"></div>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за порядок, режим дня, привычки и выполнение сложных дел.</p>
+              <p class="text-[11px] text-zinc-500 mt-1.5">Порядок, режим дня, регулярность привычек и сложных дел.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-900/70 border border-emerald-500/20 stat-glow-sport">
+            <!-- SPORT -->
+            <div class="p-4 rounded-xl surface-inner">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-lg">💪</span>
-                  <span class="text-sm font-bold text-white">Спорт</span>
+                  <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="text-sm font-semibold text-zinc-100">Спорт</span>
                 </div>
-                <span id="char-stat-sport" class="text-lg font-extrabold text-emerald-400">0</span>
+                <span id="char-stat-sport" class="text-base font-bold text-emerald-400">0</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
                 <div id="char-bar-sport" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за тренировки, пробежки, зарядку и физическую активность.</p>
+              <p class="text-[11px] text-zinc-500 mt-1.5">Тренировки, физическая подготовка и активный отдых.</p>
             </div>
           </div>
 
-          <div class="pt-2 flex items-center justify-between border-t border-slate-800">
-            <span class="text-xs text-slate-500">Прогресс сохраняется автоматически в браузере</span>
+          <div class="pt-2 flex items-center justify-between border-t border-zinc-800">
+            <span class="text-xs text-zinc-500">Данные сохраняются локально на устройстве</span>
             <button id="open-reset-btn" type="button" class="text-xs font-medium text-rose-400 hover:text-rose-300 transition">
               Сбросить прогресс
             </button>
@@ -418,16 +413,16 @@
 
         <!-- Radar Chart & Activity Log -->
         <div class="lg:col-span-5 space-y-5">
-          <div class="glass-card rounded-2xl p-5">
-            <h3 class="text-sm font-bold text-white mb-3">Баланс характеристик</h3>
+          <div class="surface-card rounded-2xl p-5">
+            <h3 class="text-sm font-semibold text-zinc-100 mb-3">Баланс характеристик</h3>
             <div class="relative h-64">
               <canvas id="stats-radar-chart"></canvas>
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl p-5">
-            <h3 class="text-sm font-bold text-white mb-3">Журнал прокачки</h3>
-            <div id="activity-log" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+          <div class="surface-card rounded-2xl p-5">
+            <h3 class="text-sm font-semibold text-zinc-100 mb-3">Журнал активности</h3>
+            <div id="activity-log" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -436,43 +431,46 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'discipline_rpg_state_v1';
+      const STORAGE_KEY = 'discipline_rpg_state_v2';
 
       const DIFF_CONFIG = {
-        easy: { label: 'Простая', xp: 10, statGain: 1, badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
-        medium: { label: 'Средняя', xp: 25, statGain: 3, badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
-        hard: { label: 'Сложная', xp: 50, statGain: 6, badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30' }
+        easy: { label: 'Простая', xp: 10, statGain: 1, badgeClass: 'bg-zinc-800 text-zinc-300 border-zinc-700' },
+        medium: { label: 'Средняя', xp: 25, statGain: 3, badgeClass: 'bg-zinc-800 text-amber-300 border-amber-500/25' },
+        hard: { label: 'Сложная', xp: 50, statGain: 6, badgeClass: 'bg-zinc-800 text-rose-300 border-rose-500/25' }
       };
 
       const STAT_CONFIG = {
-        intellect: { label: 'Интеллект', emoji: '🧠', badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
-        discipline: { label: 'Дисциплина', emoji: '🛡️', badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
-        sport: { label: 'Спорт', emoji: '💪', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+        intellect: { label: 'Интеллект', badgeClass: 'bg-sky-500/10 text-sky-300 border-sky-500/20' },
+        discipline: { label: 'Дисциплина', badgeClass: 'bg-zinc-800 text-zinc-200 border-zinc-700' },
+        sport: { label: 'Спорт', badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20' }
       };
 
+      const INTELLECT_SUBSTATS = [
+        { key: 'math_analysis', label: 'Математический анализ' },
+        { key: 'math_logic', label: 'Математическая логика' },
+        { key: 'linear_algebra', label: 'Линейная алгебра и аналитическая геометрия' },
+        { key: 'informatics', label: 'Информатика' },
+        { key: 'physics', label: 'Физика' }
+      ];
+
+      const SUBSTAT_MAP = Object.fromEntries(INTELLECT_SUBSTATS.map(s => [s.key, s.label]));
       const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
       const DAYS_FULL = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 
       function getTodayISO() {
         const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function getOffsetISO(daysAgo) {
         const d = new Date();
         d.setDate(d.getDate() - daysAgo);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function getCurrentDayIndex() {
-        const jsDay = new Date().getDay(); // 0=Sun..6=Sat
-        return jsDay === 0 ? 6 : jsDay - 1; // 0=Mon..6=Sun
+        const jsDay = new Date().getDay();
+        return jsDay === 0 ? 6 : jsDay - 1;
       }
 
       function createDefaultState() {
@@ -484,28 +482,34 @@
           selectedSchedDay: getCurrentDayIndex(),
           showFullWeek: false,
           character: {
-            name: 'Мой профиль',
-            avatar: '⚔️',
+            name: 'Персонаж',
             xp: 0,
             stats: {
               intellect: 0,
               discipline: 0,
               sport: 0
+            },
+            intellectSubstats: {
+              math_analysis: 0,
+              math_logic: 0,
+              linear_algebra: 0,
+              informatics: 0,
+              physics: 0
             }
           },
           tasks: [
-            { id: 't1', title: 'Прочитать 15 страниц полезной книги', difficulty: 'easy', stat: 'intellect', completed: false },
-            { id: 't2', title: 'Составить план на завтра и убрать рабочее место', difficulty: 'medium', stat: 'discipline', completed: false },
-            { id: 't3', title: 'Полноценная тренировка 45 минут', difficulty: 'hard', stat: 'sport', completed: false }
+            { id: 't1', title: 'Решить задачи по теме интегралов', difficulty: 'medium', stat: 'intellect', substat: 'math_analysis', completed: false },
+            { id: 't2', title: 'Составить план на завтра и убрать рабочее место', difficulty: 'easy', stat: 'discipline', substat: null, completed: false },
+            { id: 't3', title: 'Полноценная тренировка 45 минут', difficulty: 'hard', stat: 'sport', substat: null, completed: false }
           ],
           habits: [
-            { id: 'h1', title: 'Утренняя зарядка / разминка', stat: 'sport', difficulty: 'easy', completedDates: [] },
-            { id: 'h2', title: '30 минут обучения без отвлечений', stat: 'intellect', difficulty: 'medium', completedDates: [] },
-            { id: 'h3', title: 'Отбой до 23:30 (режим сна)', stat: 'discipline', difficulty: 'medium', completedDates: [] }
+            { id: 'h1', title: 'Утренняя зарядка / разминка', stat: 'sport', substat: null, difficulty: 'easy', completedDates: [] },
+            { id: 'h2', title: '30 минут практики по алгоритмам и коду', stat: 'intellect', substat: 'informatics', difficulty: 'medium', completedDates: [] },
+            { id: 'h3', title: 'Отбой до 23:30 (режим сна)', stat: 'discipline', substat: null, difficulty: 'medium', completedDates: [] }
           ],
           schedule: [
-            { id: 's1', day: getCurrentDayIndex(), start: '08:00', end: '08:30', title: 'Утренний подъём и зарядка', stat: 'sport', doneToday: false },
-            { id: 's2', day: getCurrentDayIndex(), start: '19:00', end: '20:00', title: 'Глубокая работа / учёба', stat: 'intellect', doneToday: false }
+            { id: 's1', day: getCurrentDayIndex(), start: '08:00', end: '08:30', title: 'Утренний подъём и зарядка', stat: 'sport', substat: null, doneToday: false },
+            { id: 's2', day: getCurrentDayIndex(), start: '19:00', end: '20:00', title: 'Занятие по линейной алгебре', stat: 'intellect', substat: 'linear_algebra', doneToday: false }
           ],
           log: []
         };
@@ -517,7 +521,15 @@
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
           if (!parsed || !parsed.character || !parsed.character.stats) return createDefaultState();
-          if (parsed.character.name === 'Герой Дисциплины') parsed.character.name = 'Мой профиль';
+          if (!parsed.character.intellectSubstats) {
+            parsed.character.intellectSubstats = {
+              math_analysis: 0,
+              math_logic: 0,
+              linear_algebra: 0,
+              informatics: 0,
+              physics: 0
+            };
+          }
           return parsed;
         } catch (e) {
           return createDefaultState();
@@ -527,9 +539,7 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Ignore storage errors in restricted environments
-        }
+        } catch (e) {}
       }
 
       let state = loadState();
@@ -552,49 +562,62 @@
         return { level, currentLevelXp, nextLevelXp: 100, rank };
       }
 
-      function showToast(message, accent = 'indigo') {
+      function populateSubstatSelects() {
+        const optionsHtml = `<option value="">Без подраздела (общий Интеллект)</option>` + INTELLECT_SUBSTATS.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+        ['task-substat', 'habit-substat', 'sched-substat'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = optionsHtml;
+        });
+      }
+
+      function syncSubstatVisibility() {
+        document.getElementById('task-substat-wrap').classList.toggle('hidden', state.selectedStat !== 'intellect');
+        document.getElementById('habit-substat-wrap').classList.toggle('hidden', document.getElementById('habit-stat').value !== 'intellect');
+        document.getElementById('sched-substat-wrap').classList.toggle('hidden', document.getElementById('sched-stat').value !== 'intellect');
+      }
+
+      function showToast(message) {
         const container = document.getElementById('toast-container');
-        const colors = {
-          indigo: 'border-indigo-500/40 bg-slate-900/95 text-indigo-200',
-          amber: 'border-amber-500/40 bg-slate-900/95 text-amber-200',
-          emerald: 'border-emerald-500/40 bg-slate-900/95 text-emerald-200',
-          rose: 'border-rose-500/40 bg-slate-900/95 text-rose-200'
-        };
         const el = document.createElement('div');
-        el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[accent] || colors.indigo}`;
+        el.className = 'pointer-events-auto px-4 py-3 rounded-xl border border-zinc-700 bg-zinc-900/95 text-zinc-100 shadow-xl text-xs sm:text-sm font-medium transition-all duration-300';
         el.textContent = message;
         container.appendChild(el);
         setTimeout(() => {
           el.style.opacity = '0';
           el.style.transform = 'translateY(8px)';
           setTimeout(() => el.remove(), 300);
-        }, 2600);
+        }, 2400);
       }
 
-      function awardPoints(xpDelta, statKey, statDelta, reasonText) {
+      function awardPoints(xpDelta, statKey, statDelta, reasonText, substatKey = null) {
         const prevLevel = getLevelInfo(state.character.xp).level;
         state.character.xp = Math.max(0, state.character.xp + xpDelta);
         state.character.stats[statKey] = Math.max(0, (state.character.stats[statKey] || 0) + statDelta);
+        if (statKey === 'intellect' && substatKey && state.character.intellectSubstats.hasOwnProperty(substatKey)) {
+          state.character.intellectSubstats[substatKey] = Math.max(0, state.character.intellectSubstats[substatKey] + statDelta);
+        }
         const newLevel = getLevelInfo(state.character.xp).level;
 
         const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         const sign = xpDelta >= 0 ? '+' : '';
+        const statLabel = statKey === 'intellect' && substatKey && SUBSTAT_MAP[substatKey]
+          ? `${STAT_CONFIG[statKey].label} (${SUBSTAT_MAP[substatKey]})`
+          : STAT_CONFIG[statKey].label;
+
         state.log.unshift({
           time: nowTime,
-          text: `${reasonText} (${sign}${xpDelta} XP, ${STAT_CONFIG[statKey].emoji} ${sign}${statDelta})`
+          text: `${reasonText} (${sign}${xpDelta} XP, ${statLabel} ${sign}${statDelta})`
         });
         if (state.log.length > 30) state.log.pop();
 
         if (xpDelta > 0) {
-          showToast(`+${xpDelta} XP • ${STAT_CONFIG[statKey].label} +${statDelta}`, 'emerald');
+          showToast(`+${xpDelta} XP • ${statLabel} +${statDelta}`);
           if (newLevel > prevLevel && typeof confetti === 'function') {
-            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
-            showToast(`Новый уровень! Вы достигли ${newLevel} уровня!`, 'amber');
-          } else if (xpDelta >= 50 && typeof confetti === 'function') {
-            confetti({ particleCount: 35, spread: 50, origin: { y: 0.75 } });
+            confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+            showToast(`Новый уровень: ${newLevel}`);
           }
         } else {
-          showToast(`Отменено: ${xpDelta} XP`, 'rose');
+          showToast(`Отменено: ${xpDelta} XP`);
         }
       }
 
@@ -610,9 +633,14 @@
         return streak;
       }
 
+      function renderStatTag(statKey, substatKey, extraText = '') {
+        const st = STAT_CONFIG[statKey] || STAT_CONFIG.discipline;
+        const subLabel = statKey === 'intellect' && substatKey && SUBSTAT_MAP[substatKey] ? ` • ${SUBSTAT_MAP[substatKey]}` : '';
+        return `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${st.badgeClass}">${st.label}${subLabel}${extraText}</span>`;
+      }
+
       function renderHeader() {
         const { level, currentLevelXp, nextLevelXp, rank } = getLevelInfo(state.character.xp);
-        document.getElementById('header-avatar').textContent = state.character.avatar;
         document.getElementById('header-char-name').textContent = state.character.name;
         document.getElementById('header-level-badge').textContent = `Ур. ${level} • ${rank}`;
         document.getElementById('header-xp-bar').style.width = `${Math.min(100, (currentLevelXp / nextLevelXp) * 100)}%`;
@@ -626,8 +654,8 @@
       function renderTabs() {
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const active = btn.dataset.tab === state.activeTab;
-          btn.className = `nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
-            active ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+          btn.className = `nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition ${
+            active ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/70'
           }`;
         });
         document.querySelectorAll('.tab-panel').forEach(panel => {
@@ -639,27 +667,24 @@
         document.querySelectorAll('.task-diff-btn').forEach(btn => {
           const isSel = btn.dataset.diff === state.selectedDiff;
           btn.className = `task-diff-btn px-2.5 py-2 rounded-xl border text-left transition ${
-            isSel
-              ? 'bg-indigo-500/20 border-indigo-400 text-white'
-              : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-600'
+            isSel ? 'bg-zinc-800 border-zinc-400 text-zinc-100' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700'
           }`;
         });
         document.querySelectorAll('.task-stat-btn').forEach(btn => {
           const isSel = btn.dataset.stat === state.selectedStat;
           btn.className = `task-stat-btn px-2.5 py-2 rounded-xl border text-center transition ${
-            isSel
-              ? 'bg-indigo-500/20 border-indigo-400 text-white'
-              : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-600'
+            isSel ? 'bg-zinc-800 border-zinc-400 text-zinc-100' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700'
           }`;
         });
+        syncSubstatVisibility();
       }
 
       function renderTasks() {
         renderTaskSelectors();
         document.querySelectorAll('.task-filter-btn').forEach(btn => {
           const active = btn.dataset.filter === state.taskFilter;
-          btn.className = `task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-            active ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          btn.className = `task-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+            active ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-500 hover:text-zinc-200'
           }`;
         });
 
@@ -674,42 +699,35 @@
 
         const listEl = document.getElementById('tasks-list');
         if (filtered.length === 0) {
-          listEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Задач в этой категории пока нет. Добавьте новую задачу выше!</div>`;
+          listEl.innerHTML = `<div class="text-center py-8 text-sm text-zinc-500">Задач в этой категории пока нет.</div>`;
           return;
         }
 
         listEl.innerHTML = filtered.map(task => {
           const diff = DIFF_CONFIG[task.difficulty] || DIFF_CONFIG.easy;
-          const st = STAT_CONFIG[task.stat] || STAT_CONFIG.discipline;
           return `
             <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${
-              task.completed
-                ? 'bg-slate-900/40 border-slate-800/80 opacity-70'
-                : 'bg-slate-900/80 border-slate-700/70 hover:border-slate-600'
+              task.completed ? 'bg-zinc-950/50 border-zinc-800/60 opacity-60' : 'surface-inner hover:border-zinc-600'
             }">
               <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                <button type="button" data-action="toggle-task" data-id="${task.id}" class="mt-0.5 sm:mt-0 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
-                  task.completed
-                    ? 'bg-emerald-500 border-emerald-400 text-slate-950'
-                    : 'border-slate-600 hover:border-indigo-400 bg-slate-950/60'
+                <button type="button" data-action="toggle-task" data-id="${task.id}" class="mt-0.5 sm:mt-0 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                  task.completed ? 'bg-zinc-100 border-zinc-100 text-zinc-950' : 'border-zinc-600 hover:border-zinc-300 bg-zinc-950'
                 }">
-                  ${task.completed ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                  ${task.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
                 </button>
                 <div class="min-w-0 flex-1">
-                  <div class="text-sm font-semibold ${task.completed ? 'line-through text-slate-400' : 'text-white'} break-words">
+                  <div class="text-sm font-medium ${task.completed ? 'line-through text-zinc-500' : 'text-zinc-100'} break-words">
                     ${escapeHtml(task.title)}
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${diff.badgeClass}">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${diff.badgeClass}">
                       ${diff.label} (+${diff.xp} XP)
                     </span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${st.badgeClass}">
-                      ${st.emoji} ${st.label} +${diff.statGain}
-                    </span>
+                    ${renderStatTag(task.stat, task.substat, ` +${diff.statGain}`)}
                   </div>
                 </div>
               </div>
-              <button type="button" data-action="delete-task" data-id="${task.id}" class="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Удалить задачу">
+              <button type="button" data-action="delete-task" data-id="${task.id}" class="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-zinc-800 transition shrink-0" title="Удалить задачу">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -731,16 +749,15 @@
         document.getElementById('habits-today-summary').textContent =
           state.habits.length > 0
             ? `Сегодня выполнено: ${doneTodayCount} из ${state.habits.length}`
-            : 'Добавьте свою первую ежедневную привычку!';
+            : 'Добавьте первую ежедневную привычку.';
         document.getElementById('habits-best-streak').textContent = `${bestStreak} дн.`;
 
         const listEl = document.getElementById('habits-list');
         if (state.habits.length === 0) {
-          listEl.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-500">Привычек пока нет. Создайте первую выше!</div>`;
+          listEl.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-sm text-zinc-500">Привычек пока нет.</div>`;
           return;
         }
 
-        // Last 7 days (6 days ago -> today)
         const last7 = [];
         for (let i = 6; i >= 0; i--) {
           const iso = getOffsetISO(i);
@@ -755,60 +772,54 @@
           const isDoneToday = habit.completedDates.includes(today);
           const streak = calculateStreak(habit.completedDates);
           const diff = DIFF_CONFIG[habit.difficulty] || DIFF_CONFIG.easy;
-          const st = STAT_CONFIG[habit.stat] || STAT_CONFIG.discipline;
           const dateSet = new Set(habit.completedDates);
 
           const daysHtml = last7.map(day => {
             const done = dateSet.has(day.iso);
             return `
               <div class="flex flex-col items-center gap-1">
-                <span class="text-[10px] font-medium ${day.isToday ? 'text-amber-400' : 'text-slate-500'}">${day.dayLabel}</span>
-                <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition ${
+                <span class="text-[10px] font-medium ${day.isToday ? 'text-amber-400' : 'text-zinc-500'}">${day.dayLabel}</span>
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold border transition ${
                   done
-                    ? 'bg-amber-500 border-amber-400 text-slate-950 shadow-md shadow-amber-500/30'
+                    ? 'bg-amber-500/20 border-amber-400/60 text-amber-300'
                     : day.isToday
-                    ? 'bg-slate-800 border-amber-500/60 text-slate-400'
-                    : 'bg-slate-900 border-slate-800 text-slate-600'
+                    ? 'bg-zinc-900 border-zinc-600 text-zinc-400'
+                    : 'bg-zinc-950 border-zinc-800 text-zinc-700'
                 }">
-                  ${done ? '🔥' : '•'}
+                  ${done ? '<i data-lucide="flame" class="w-3.5 h-3.5"></i>' : '•'}
                 </div>
               </div>
             `;
           }).join('');
 
           return `
-            <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-2 min-w-0 flex-1">
                 <div class="flex items-center gap-2.5 flex-wrap">
-                  <span class="text-base font-bold text-white">${escapeHtml(habit.title)}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                    🔥 Серия: ${streak} дн.
+                  <span class="text-sm font-semibold text-zinc-100">${escapeHtml(habit.title)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                    Серия: ${streak} дн.
                   </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${st.badgeClass}">
-                    ${st.emoji} ${st.label} +${diff.statGain}
-                  </span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${diff.badgeClass}">
-                    +${diff.xp} XP в день
+                  ${renderStatTag(habit.stat, habit.substat, ` +${diff.statGain}`)}
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${diff.badgeClass}">
+                    +${diff.xp} XP
                   </span>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between md:justify-end gap-4">
-                <div class="flex items-center gap-1.5">
-                  ${daysHtml}
-                </div>
-
+                <div class="flex items-center gap-1.5">${daysHtml}</div>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-action="toggle-habit" data-id="${habit.id}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  <button type="button" data-action="toggle-habit" data-id="${habit.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
                     isDoneToday
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-                      : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20'
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25'
+                      : 'bg-zinc-100 hover:bg-white text-zinc-950'
                   }">
-                    ${isDoneToday ? 'Выполнено ✓' : 'Выполнить сегодня'}
+                    ${isDoneToday ? 'Выполнено ✓' : 'Выполнить'}
                   </button>
-                  <button type="button" data-action="delete-habit" data-id="${habit.id}" class="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Удалить привычку">
+                  <button type="button" data-action="delete-habit" data-id="${habit.id}" class="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-zinc-800 transition" title="Удалить привычку">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -829,14 +840,14 @@
           const isSelected = !state.showFullWeek && Number(state.selectedSchedDay) === idx;
           const isToday = idx === todayIdx;
           return `
-            <button type="button" data-action="select-sched-day" data-day="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${
+            <button type="button" data-action="select-sched-day" data-day="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shrink-0 ${
               isSelected
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/25'
-                : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+                ? 'bg-zinc-100 text-zinc-950'
+                : 'bg-zinc-950 text-zinc-400 hover:text-zinc-100 border border-zinc-800'
             }">
               <span>${name}</span>
               ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400" title="Сегодня"></span>' : ''}
-              ${count > 0 ? `<span class="text-[10px] opacity-75">(${count})</span>` : ''}
+              ${count > 0 ? `<span class="text-[10px] opacity-70">(${count})</span>` : ''}
             </button>
           `;
         }).join('');
@@ -851,47 +862,40 @@
               .sort((a, b) => a.start.localeCompare(b.start));
 
             const header = state.showFullWeek
-              ? `<div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
-                  <span class="text-sm font-bold text-white">${DAYS_FULL[dayIdx]} ${dayIdx === todayIdx ? '<span class="text-xs text-amber-400 ml-1">(Сегодня)</span>' : ''}</span>
-                  <span class="text-xs text-slate-500">${items.length} дел</span>
+              ? `<div class="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-800">
+                  <span class="text-sm font-semibold text-zinc-100">${DAYS_FULL[dayIdx]} ${dayIdx === todayIdx ? '<span class="text-xs text-amber-400 ml-1">(Сегодня)</span>' : ''}</span>
+                  <span class="text-xs text-zinc-500">${items.length}</span>
                 </div>`
               : '';
 
             const body = items.length === 0
-              ? `<div class="text-xs text-slate-500 py-4 text-center">На ${DAYS_FULL[dayIdx].toLowerCase()} пока ничего не запланировано.</div>`
-              : items.map(item => {
-                  const st = STAT_CONFIG[item.stat] || STAT_CONFIG.discipline;
-                  return `
-                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition ${
-                      item.doneToday
-                        ? 'bg-slate-900/40 border-slate-800/80 opacity-70'
-                        : 'bg-slate-900/80 border-slate-700/70'
-                    }">
-                      <div class="flex items-center gap-3 min-w-0">
-                        <button type="button" data-action="toggle-sched" data-id="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
-                          item.doneToday ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-600 hover:border-sky-400'
-                        }">
-                          ${item.doneToday ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
-                        </button>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs font-mono font-bold text-sky-400">${escapeHtml(item.start)}–${escapeHtml(item.end)}</span>
-                            <span class="text-sm font-semibold ${item.doneToday ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(item.title)}</span>
-                          </div>
-                          <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${st.badgeClass}">
-                            ${st.emoji} ${st.label} (+15 XP, +2)
-                          </span>
-                        </div>
-                      </div>
-                      <button type="button" data-action="delete-sched" data-id="${item.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition shrink-0">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+              ? `<div class="text-xs text-zinc-500 py-4 text-center">На ${DAYS_FULL[dayIdx].toLowerCase()} пока ничего не запланировано.</div>`
+              : items.map(item => `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition ${
+                    item.doneToday ? 'bg-zinc-950/50 border-zinc-800/60 opacity-60' : 'surface-inner'
+                  }">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <button type="button" data-action="toggle-sched" data-id="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                        item.doneToday ? 'bg-zinc-100 border-zinc-100 text-zinc-950' : 'border-zinc-600 hover:border-zinc-300'
+                      }">
+                        ${item.doneToday ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
                       </button>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-xs font-mono text-zinc-400">${escapeHtml(item.start)}–${escapeHtml(item.end)}</span>
+                          <span class="text-sm font-medium ${item.doneToday ? 'line-through text-zinc-500' : 'text-zinc-100'}">${escapeHtml(item.title)}</span>
+                        </div>
+                        <div class="mt-1">${renderStatTag(item.stat, item.substat, ' (+15 XP, +2)')}</div>
+                      </div>
                     </div>
-                  `;
-                }).join('');
+                    <button type="button" data-action="delete-sched" data-id="${item.id}" class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 transition shrink-0">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                `).join('');
 
             return state.showFullWeek
-              ? `<div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800/80">${header}<div class="space-y-2">${body}</div></div>`
+              ? `<div class="p-4 rounded-xl bg-zinc-950/60 border border-zinc-800">${header}<div class="space-y-2">${body}</div></div>`
               : body;
           }).join('') +
         `</div>`;
@@ -899,8 +903,10 @@
 
       function renderCharacter() {
         const { level, rank } = getLevelInfo(state.character.xp);
-        document.getElementById('char-big-avatar').textContent = state.character.avatar;
-        document.getElementById('char-name-input').value = state.character.name;
+        const nameInput = document.getElementById('char-name-input');
+        if (document.activeElement !== nameInput) {
+          nameInput.value = state.character.name;
+        }
         document.getElementById('char-rank-text').textContent = `Уровень ${level} • ${rank} • Всего ${state.character.xp} XP`;
 
         const stats = state.character.stats;
@@ -915,15 +921,34 @@
         document.getElementById('char-stat-sport').textContent = stats.sport;
         document.getElementById('char-bar-sport').style.width = `${Math.min(100, (stats.sport / maxStat) * 100)}%`;
 
+        // Render 5 Intellect Subsections
+        const subs = state.character.intellectSubstats;
+        const maxSub = Math.max(10, ...INTELLECT_SUBSTATS.map(s => subs[s.key] || 0));
+        document.getElementById('intellect-substats-list').innerHTML = INTELLECT_SUBSTATS.map(sub => {
+          const val = subs[sub.key] || 0;
+          const pct = Math.min(100, (val / maxSub) * 100);
+          return `
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-zinc-300">${sub.label}</span>
+                <span class="font-semibold text-sky-400">${val}</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-400/80 transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
         // Activity log
         const logEl = document.getElementById('activity-log');
         if (state.log.length === 0) {
-          logEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Выполните первую задачу или привычку, чтобы начать прокачку!</div>`;
+          logEl.innerHTML = `<div class="text-xs text-zinc-500 py-4 text-center">Выполните задачу или привычку, чтобы начать прогресс.</div>`;
         } else {
           logEl.innerHTML = state.log.map(entry => `
-            <div class="flex items-start gap-2 text-xs p-2 rounded-lg bg-slate-900/70 border border-slate-800/80">
-              <span class="text-slate-500 font-mono shrink-0">${escapeHtml(entry.time)}</span>
-              <span class="text-slate-300">${escapeHtml(entry.text)}</span>
+            <div class="flex items-start gap-2 text-xs p-2.5 rounded-lg surface-inner">
+              <span class="text-zinc-500 font-mono shrink-0">${escapeHtml(entry.time)}</span>
+              <span class="text-zinc-300">${escapeHtml(entry.text)}</span>
             </div>
           `).join('');
         }
@@ -939,16 +964,16 @@
             radarChart = new Chart(canvas.getContext('2d'), {
               type: 'radar',
               data: {
-                labels: ['🧠 Интеллект', '🛡️ Дисциплина', '💪 Спорт'],
+                labels: ['Интеллект', 'Дисциплина', 'Спорт'],
                 datasets: [{
                   label: 'Характеристики',
                   data: dataValues,
-                  backgroundColor: 'rgba(99, 102, 241, 0.25)',
-                  borderColor: 'rgba(129, 140, 248, 0.9)',
-                  pointBackgroundColor: ['#38bdf8', '#a78bfa', '#34d399'],
-                  pointBorderColor: '#fff',
-                  pointRadius: 5,
-                  borderWidth: 2
+                  backgroundColor: 'rgba(244, 244, 245, 0.12)',
+                  borderColor: 'rgba(244, 244, 245, 0.75)',
+                  pointBackgroundColor: ['#38bdf8', '#d4d4d8', '#34d399'],
+                  pointBorderColor: '#09090b',
+                  pointRadius: 4,
+                  borderWidth: 1.5
                 }]
               },
               options: {
@@ -959,10 +984,10 @@
                   r: {
                     min: 0,
                     suggestedMax: 15,
-                    ticks: { stepSize: 5, color: '#64748b', backdropColor: 'transparent' },
-                    grid: { color: 'rgba(148, 163, 184, 0.15)' },
-                    angleLines: { color: 'rgba(148, 163, 184, 0.15)' },
-                    pointLabels: { color: '#e2e8f0', font: { size: 12, weight: '600' } }
+                    ticks: { stepSize: 5, color: '#71717a', backdropColor: 'transparent' },
+                    grid: { color: 'rgba(161, 161, 170, 0.15)' },
+                    angleLines: { color: 'rgba(161, 161, 170, 0.15)' },
+                    pointLabels: { color: '#e4e4e7', font: { size: 12, weight: '500' } }
                   }
                 }
               }
@@ -992,6 +1017,14 @@
         });
       });
 
+      document.getElementById('header-edit-name-btn').addEventListener('click', () => {
+        state.activeTab = 'character';
+        renderAll();
+        const input = document.getElementById('char-name-input');
+        input.focus();
+        input.select();
+      });
+
       document.querySelectorAll('.task-diff-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedDiff = btn.dataset.diff;
@@ -1008,6 +1041,9 @@
         });
       });
 
+      document.getElementById('habit-stat').addEventListener('change', syncSubstatVisibility);
+      document.getElementById('sched-stat').addEventListener('change', syncSubstatVisibility);
+
       document.querySelectorAll('.task-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.taskFilter = btn.dataset.filter;
@@ -1020,15 +1056,17 @@
         const input = document.getElementById('task-title');
         const title = input.value.trim();
         if (!title) return;
+        const substat = state.selectedStat === 'intellect' ? (document.getElementById('task-substat').value || null) : null;
         state.tasks.unshift({
           id: 't_' + Date.now(),
           title,
           difficulty: state.selectedDiff,
           stat: state.selectedStat,
+          substat,
           completed: false
         });
         input.value = '';
-        showToast('Задача добавлена', 'indigo');
+        showToast('Задача добавлена');
         renderAll();
       });
 
@@ -1037,15 +1075,18 @@
         const input = document.getElementById('habit-title');
         const title = input.value.trim();
         if (!title) return;
+        const stat = document.getElementById('habit-stat').value;
+        const substat = stat === 'intellect' ? (document.getElementById('habit-substat').value || null) : null;
         state.habits.unshift({
           id: 'h_' + Date.now(),
           title,
-          stat: document.getElementById('habit-stat').value,
+          stat,
+          substat,
           difficulty: document.getElementById('habit-diff').value,
           completedDates: []
         });
         input.value = '';
-        showToast('Привычка добавлена', 'amber');
+        showToast('Привычка добавлена');
         renderAll();
       });
 
@@ -1055,18 +1096,21 @@
         const title = titleInput.value.trim();
         if (!title) return;
         const dayVal = Number(document.getElementById('sched-day').value);
+        const stat = document.getElementById('sched-stat').value;
+        const substat = stat === 'intellect' ? (document.getElementById('sched-substat').value || null) : null;
         state.schedule.push({
           id: 's_' + Date.now(),
           day: dayVal,
           start: document.getElementById('sched-start').value || '09:00',
           end: document.getElementById('sched-end').value || '10:00',
           title,
-          stat: document.getElementById('sched-stat').value,
+          stat,
+          substat,
           doneToday: false
         });
         state.selectedSchedDay = dayVal;
         titleInput.value = '';
-        showToast('Добавлено в расписание', 'indigo');
+        showToast('Добавлено в расписание');
         renderAll();
       });
 
@@ -1075,20 +1119,17 @@
         renderAll();
       });
 
-      document.getElementById('char-name-input').addEventListener('input', e => {
-        state.character.name = e.target.value.trim() || 'Мой профиль';
+      function updateCharName(showNotify) {
+        const val = document.getElementById('char-name-input').value.trim();
+        state.character.name = val || 'Персонаж';
         renderHeader();
         saveState();
-      });
+        if (showNotify) showToast('Имя персонажа обновлено');
+      }
 
-      document.querySelectorAll('.avatar-pick-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.character.avatar = btn.dataset.avatar;
-          renderAll();
-        });
-      });
+      document.getElementById('char-name-input').addEventListener('input', () => updateCharName(false));
+      document.getElementById('save-char-name-btn').addEventListener('click', () => updateCharName(true));
 
-      // Reset Modal
       const resetModal = document.getElementById('reset-modal');
       document.getElementById('open-reset-btn').addEventListener('click', () => {
         resetModal.classList.remove('hidden');
@@ -1102,11 +1143,10 @@
         state = createDefaultState();
         resetModal.classList.add('hidden');
         resetModal.classList.remove('flex');
-        showToast('Прогресс сброшен до 0', 'rose');
+        showToast('Прогресс сброшен до 0');
         renderAll();
       });
 
-      // Event delegation for dynamic lists
       document.body.addEventListener('click', e => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -1119,9 +1159,9 @@
           task.completed = !task.completed;
           const diff = DIFF_CONFIG[task.difficulty] || DIFF_CONFIG.easy;
           if (task.completed) {
-            awardPoints(diff.xp, task.stat, diff.statGain, `Задача: ${task.title}`);
+            awardPoints(diff.xp, task.stat, diff.statGain, `Задача: ${task.title}`, task.substat);
           } else {
-            awardPoints(-diff.xp, task.stat, -diff.statGain, `Отмена задачи: ${task.title}`);
+            awardPoints(-diff.xp, task.stat, -diff.statGain, `Отмена задачи: ${task.title}`, task.substat);
           }
           renderAll();
         } else if (action === 'delete-task') {
@@ -1135,10 +1175,10 @@
           const diff = DIFF_CONFIG[habit.difficulty] || DIFF_CONFIG.easy;
           if (idx === -1) {
             habit.completedDates.push(today);
-            awardPoints(diff.xp, habit.stat, diff.statGain, `Привычка: ${habit.title}`);
+            awardPoints(diff.xp, habit.stat, diff.statGain, `Привычка: ${habit.title}`, habit.substat);
           } else {
             habit.completedDates.splice(idx, 1);
-            awardPoints(-diff.xp, habit.stat, -diff.statGain, `Отмена привычки: ${habit.title}`);
+            awardPoints(-diff.xp, habit.stat, -diff.statGain, `Отмена привычки: ${habit.title}`, habit.substat);
           }
           renderAll();
         } else if (action === 'delete-habit') {
@@ -1154,9 +1194,9 @@
           if (!item) return;
           item.doneToday = !item.doneToday;
           if (item.doneToday) {
-            awardPoints(15, item.stat, 2, `Расписание: ${item.title}`);
+            awardPoints(15, item.stat, 2, `Расписание: ${item.title}`, item.substat);
           } else {
-            awardPoints(-15, item.stat, -2, `Отмена расписания: ${item.title}`);
+            awardPoints(-15, item.stat, -2, `Отмена расписания: ${item.title}`, item.substat);
           }
           renderAll();
         } else if (action === 'delete-sched') {
@@ -1165,6 +1205,7 @@
         }
       });
 
+      populateSubstatSelects();
       document.getElementById('sched-day').value = String(state.selectedSchedDay);
       renderAll();
     })();
