@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дисциплина RPG — Задачи, Привычки и Прокачка Персонажа</title>
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .stat-glow-intellect { box-shadow: 0 0 20px -6px rgba(56, 189, 248, 0.35); }
+    .stat-glow-discipline { box-shadow: 0 0 20px -6px rgba(167, 139, 250, 0.35); }
+    .stat-glow-sport { box-shadow: 0 0 20px -6px rgba(52, 211, 153, 0.35); }
+    .streak-flame {
+      animation: pulseFlame 2s infinite ease-in-out;
+    }
+    @keyframes pulseFlame {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .tab-scroll::-webkit-scrollbar { display: none; }
+    .tab-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-rose-500/30 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">Сбросить весь прогресс?</h3>
+      </div>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Характеристики персонажа (Интеллект, Дисциплина, Спорт) обнулятся до 0, а история и текущие списки вернутся к начальному состоянию.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          Отмена
+        </button>
+        <button id="confirm-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
+          Да, сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 pb-16">
+    <!-- Top Header & Character Mini-HUD -->
+    <header class="glass-card rounded-2xl p-4 sm:p-5 mb-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="header-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-indigo-400/30 flex items-center justify-center text-2xl shrink-0">
+            ⚔️
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="header-char-name" class="text-lg sm:text-xl font-bold text-white tracking-tight">Мой профиль</h1>
+              <span id="header-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Ур. 1 • Новичок
+              </span>
+            </div>
+            <div class="flex items-center gap-3 mt-1.5">
+              <div class="w-32 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="header-xp-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span id="header-xp-text" class="text-xs text-slate-400 font-medium">0 / 100 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Stats Mini Pills -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25">
+            <span class="text-sm">🧠</span>
+            <span class="text-xs text-slate-300">Интеллект:</span>
+            <span id="hud-intellect" class="text-sm font-bold text-sky-400">0</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-500/10 border border-violet-500/25">
+            <span class="text-sm">🛡️</span>
+            <span class="text-xs text-slate-300">Дисциплина:</span>
+            <span id="hud-discipline" class="text-sm font-bold text-violet-400">0</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+            <span class="text-sm">💪</span>
+            <span class="text-xs text-slate-300">Спорт:</span>
+            <span id="hud-sport" class="text-sm font-bold text-emerald-400">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto tab-scroll mb-6 p-1.5 glass-card rounded-2xl">
+      <button type="button" data-tab="tasks" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+        <i data-lucide="check-square" class="w-4 h-4"></i>
+        <span>Задачи</span>
+      </button>
+      <button type="button" data-tab="habits" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+        <i data-lucide="flame" class="w-4 h-4"></i>
+        <span>Привычки</span>
+      </button>
+      <button type="button" data-tab="schedule" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        <span>Расписание</span>
+      </button>
+      <button type="button" data-tab="character" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+        <i data-lucide="user-check" class="w-4 h-4"></i>
+        <span>Персонаж</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: TASKS -->
+    <section id="tab-tasks" class="tab-panel space-y-5">
+      <!-- Add Task Card -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400"></i>
+          Новая задача
+        </h2>
+        <form id="task-form" class="space-y-4">
+          <div>
+            <label for="task-title" class="block text-xs font-medium text-slate-400 mb-1.5">Что нужно сделать?</label>
+            <input id="task-title" type="text" required placeholder="Например: Прочитать главу книги или сделать 50 отжиманий..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Difficulty Picker -->
+            <div>
+              <span class="block text-xs font-medium text-slate-400 mb-1.5">Сложность и награда</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-diff="easy" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
+                  <div class="text-xs font-bold">Простая</div>
+                  <div class="text-[11px] opacity-80">+10 XP • +1 стат</div>
+                </button>
+                <button type="button" data-diff="medium" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
+                  <div class="text-xs font-bold">Средняя</div>
+                  <div class="text-[11px] opacity-80">+25 XP • +3 стата</div>
+                </button>
+                <button type="button" data-diff="hard" class="task-diff-btn px-2.5 py-2 rounded-xl border text-left transition">
+                  <div class="text-xs font-bold">Сложная</div>
+                  <div class="text-[11px] opacity-80">+50 XP • +6 статов</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stat Picker -->
+            <div>
+              <span class="block text-xs font-medium text-slate-400 mb-1.5">Какую характеристику качает?</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-stat="intellect" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
+                  <div class="text-sm">🧠</div>
+                  <div class="text-xs font-semibold mt-0.5">Интеллект</div>
+                </button>
+                <button type="button" data-stat="discipline" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
+                  <div class="text-sm">🛡️</div>
+                  <div class="text-xs font-semibold mt-0.5">Дисциплина</div>
+                </button>
+                <button type="button" data-stat="sport" class="task-stat-btn px-2.5 py-2 rounded-xl border text-center transition">
+                  <div class="text-sm">💪</div>
+                  <div class="text-xs font-semibold mt-0.5">Спорт</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Добавить задачу
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filters & Task List -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl w-fit">
+            <button type="button" data-filter="all" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Все</button>
+            <button type="button" data-filter="active" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Активные</button>
+            <button type="button" data-filter="done" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Выполненные</button>
+          </div>
+          <div id="tasks-counter" class="text-xs text-slate-400 font-medium"></div>
+        </div>
+
+        <div id="tasks-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HABITS (DUOLINGO STYLE) -->
+    <section id="tab-habits" class="tab-panel hidden space-y-5">
+      <!-- Duolingo Streak Banner -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/25 bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-orange-500/10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl streak-flame">
+              🔥
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">Ежедневные привычки</h2>
+              <p id="habits-today-summary" class="text-xs sm:text-sm text-amber-200/80 mt-0.5">Отмечайте привычки каждый день, чтобы растить серию!</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Лучшая серия</div>
+              <div id="habits-best-streak" class="text-xl font-extrabold text-amber-400">0 дн.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Habit Form -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          Добавить привычку
+        </h3>
+        <form id="habit-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label for="habit-title" class="block text-xs font-medium text-slate-400 mb-1.5">Название привычки</label>
+            <input id="habit-title" type="text" required placeholder="Например: Зарядка 15 мин, Без сахара..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="habit-stat" class="block text-xs font-medium text-slate-400 mb-1.5">Характеристика</label>
+            <select id="habit-stat" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+              <option value="discipline">🛡️ Дисциплина</option>
+              <option value="intellect">🧠 Интеллект</option>
+              <option value="sport">💪 Спорт</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="habit-diff" class="block text-xs font-medium text-slate-400 mb-1.5">Сложность</label>
+            <select id="habit-diff" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+              <option value="easy">Простая (+1)</option>
+              <option value="medium">Средняя (+3)</option>
+              <option value="hard">Сложная (+6)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">
+              Добавить
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Habits List -->
+      <div id="habits-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: WEEKLY SCHEDULE -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-5">
+      <!-- Add Schedule Block -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4 text-sky-400"></i>
+          Добавить в расписание
+        </h2>
+        <form id="schedule-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-2">
+            <label for="sched-day" class="block text-xs font-medium text-slate-400 mb-1.5">День</label>
+            <select id="sched-day" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="0">Пн</option>
+              <option value="1">Вт</option>
+              <option value="2">Ср</option>
+              <option value="3">Чт</option>
+              <option value="4">Пт</option>
+              <option value="5">Сб</option>
+              <option value="6">Вс</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="sched-start" class="block text-xs font-medium text-slate-400 mb-1.5">Начало</label>
+            <input id="sched-start" type="time" required value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="sched-end" class="block text-xs font-medium text-slate-400 mb-1.5">Конец</label>
+            <input id="sched-end" type="time" required value="10:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="sched-title" class="block text-xs font-medium text-slate-400 mb-1.5">Занятие / Блок</label>
+            <input id="sched-title" type="text" required placeholder="Например: Тренировка" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="sched-stat" class="block text-xs font-medium text-slate-400 mb-1.5">Направление</label>
+            <div class="flex gap-2">
+              <select id="sched-stat" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500">
+                <option value="discipline">🛡️ Дисциплина</option>
+                <option value="intellect">🧠 Интеллект</option>
+                <option value="sport">💪 Спорт</option>
+              </select>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition shrink-0">
+                +
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Day Switcher & View Toggle -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div id="schedule-days-bar" class="flex items-center gap-1.5 overflow-x-auto tab-scroll pb-1 sm:pb-0"></div>
+          <button id="toggle-week-view-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0">
+            Показать всю неделю
+          </button>
+        </div>
+
+        <div id="schedule-content"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHARACTER -->
+    <section id="tab-character" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Profile & Stats Card -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex items-center gap-4">
+              <div id="char-big-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-indigo-400/30 flex items-center justify-center text-3xl">
+                ⚔️
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <input id="char-name-input" type="text" maxlength="28" class="bg-transparent border-b border-transparent hover:border-slate-700 focus:border-indigo-500 focus:outline-none text-lg font-bold text-white px-1 py-0.5 transition" value="Мой профиль" placeholder="Введите имя" />
+                </div>
+                <div id="char-rank-text" class="text-xs text-indigo-300 font-medium mt-1">Уровень 1 • Новичок • Всего 0 XP</div>
+              </div>
+            </div>
+
+            <!-- Avatar Picker -->
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-avatar="⚔️" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">⚔️</button>
+              <button type="button" data-avatar="🧙‍♂️" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🧙‍♂️</button>
+              <button type="button" data-avatar="🏃" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🏃</button>
+              <button type="button" data-avatar="🥷" class="avatar-pick-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-lg transition">🥷</button>
+            </div>
+          </div>
+
+          <!-- 3 Detailed Stat Bars -->
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-sky-500/20 stat-glow-intellect">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🧠</span>
+                  <span class="text-sm font-bold text-white">Интеллект</span>
+                </div>
+                <span id="char-stat-intellect" class="text-lg font-extrabold text-sky-400">0</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="char-bar-intellect" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за обучение, чтение, аналитику и умственные задачи.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-violet-500/20 stat-glow-discipline">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🛡️</span>
+                  <span class="text-sm font-bold text-white">Дисциплина</span>
+                </div>
+                <span id="char-stat-discipline" class="text-lg font-extrabold text-violet-400">0</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="char-bar-discipline" class="h-full bg-violet-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за порядок, режим дня, привычки и выполнение сложных дел.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-emerald-500/20 stat-glow-sport">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">💪</span>
+                  <span class="text-sm font-bold text-white">Спорт</span>
+                </div>
+                <span id="char-stat-sport" class="text-lg font-extrabold text-emerald-400">0</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="char-bar-sport" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1.5">Повышается за тренировки, пробежки, зарядку и физическую активность.</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between border-t border-slate-800">
+            <span class="text-xs text-slate-500">Прогресс сохраняется автоматически в браузере</span>
+            <button id="open-reset-btn" type="button" class="text-xs font-medium text-rose-400 hover:text-rose-300 transition">
+              Сбросить прогресс
+            </button>
+          </div>
+        </div>
+
+        <!-- Radar Chart & Activity Log -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3">Баланс характеристик</h3>
+            <div class="relative h-64">
+              <canvas id="stats-radar-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3">Журнал прокачки</h3>
+            <div id="activity-log" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'discipline_rpg_state_v1';
+
+      const DIFF_CONFIG = {
+        easy: { label: 'Простая', xp: 10, statGain: 1, badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+        medium: { label: 'Средняя', xp: 25, statGain: 3, badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+        hard: { label: 'Сложная', xp: 50, statGain: 6, badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30' }
+      };
+
+      const STAT_CONFIG = {
+        intellect: { label: 'Интеллект', emoji: '🧠', badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+        discipline: { label: 'Дисциплина', emoji: '🛡️', badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
+        sport: { label: 'Спорт', emoji: '💪', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+      };
+
+      const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+      const DAYS_FULL = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getOffsetISO(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getCurrentDayIndex() {
+        const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+        return jsDay === 0 ? 6 : jsDay - 1; // 0=Mon..6=Sun
+      }
+
+      function createDefaultState() {
+        return {
+          activeTab: 'tasks',
+          taskFilter: 'all',
+          selectedDiff: 'easy',
+          selectedStat: 'discipline',
+          selectedSchedDay: getCurrentDayIndex(),
+          showFullWeek: false,
+          character: {
+            name: 'Мой профиль',
+            avatar: '⚔️',
+            xp: 0,
+            stats: {
+              intellect: 0,
+              discipline: 0,
+              sport: 0
+            }
+          },
+          tasks: [
+            { id: 't1', title: 'Прочитать 15 страниц полезной книги', difficulty: 'easy', stat: 'intellect', completed: false },
+            { id: 't2', title: 'Составить план на завтра и убрать рабочее место', difficulty: 'medium', stat: 'discipline', completed: false },
+            { id: 't3', title: 'Полноценная тренировка 45 минут', difficulty: 'hard', stat: 'sport', completed: false }
+          ],
+          habits: [
+            { id: 'h1', title: 'Утренняя зарядка / разминка', stat: 'sport', difficulty: 'easy', completedDates: [] },
+            { id: 'h2', title: '30 минут обучения без отвлечений', stat: 'intellect', difficulty: 'medium', completedDates: [] },
+            { id: 'h3', title: 'Отбой до 23:30 (режим сна)', stat: 'discipline', difficulty: 'medium', completedDates: [] }
+          ],
+          schedule: [
+            { id: 's1', day: getCurrentDayIndex(), start: '08:00', end: '08:30', title: 'Утренний подъём и зарядка', stat: 'sport', doneToday: false },
+            { id: 's2', day: getCurrentDayIndex(), start: '19:00', end: '20:00', title: 'Глубокая работа / учёба', stat: 'intellect', doneToday: false }
+          ],
+          log: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.character || !parsed.character.stats) return createDefaultState();
+          if (parsed.character.name === 'Герой Дисциплины') parsed.character.name = 'Мой профиль';
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      let state = loadState();
+      let radarChart = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getLevelInfo(totalXp) {
+        const safeXp = Math.max(0, totalXp);
+        const level = Math.floor(safeXp / 100) + 1;
+        const currentLevelXp = safeXp % 100;
+        const ranks = ['Новичок', 'Ученик', 'Практик', 'Адепт', 'Мастер', 'Наставник', 'Легенда'];
+        const rank = ranks[Math.min(level - 1, ranks.length - 1)];
+        return { level, currentLevelXp, nextLevelXp: 100, rank };
+      }
+
+      function showToast(message, accent = 'indigo') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+          indigo: 'border-indigo-500/40 bg-slate-900/95 text-indigo-200',
+          amber: 'border-amber-500/40 bg-slate-900/95 text-amber-200',
+          emerald: 'border-emerald-500/40 bg-slate-900/95 text-emerald-200',
+          rose: 'border-rose-500/40 bg-slate-900/95 text-rose-200'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[accent] || colors.indigo}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2600);
+      }
+
+      function awardPoints(xpDelta, statKey, statDelta, reasonText) {
+        const prevLevel = getLevelInfo(state.character.xp).level;
+        state.character.xp = Math.max(0, state.character.xp + xpDelta);
+        state.character.stats[statKey] = Math.max(0, (state.character.stats[statKey] || 0) + statDelta);
+        const newLevel = getLevelInfo(state.character.xp).level;
+
+        const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        const sign = xpDelta >= 0 ? '+' : '';
+        state.log.unshift({
+          time: nowTime,
+          text: `${reasonText} (${sign}${xpDelta} XP, ${STAT_CONFIG[statKey].emoji} ${sign}${statDelta})`
+        });
+        if (state.log.length > 30) state.log.pop();
+
+        if (xpDelta > 0) {
+          showToast(`+${xpDelta} XP • ${STAT_CONFIG[statKey].label} +${statDelta}`, 'emerald');
+          if (newLevel > prevLevel && typeof confetti === 'function') {
+            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+            showToast(`Новый уровень! Вы достигли ${newLevel} уровня!`, 'amber');
+          } else if (xpDelta >= 50 && typeof confetti === 'function') {
+            confetti({ particleCount: 35, spread: 50, origin: { y: 0.75 } });
+          }
+        } else {
+          showToast(`Отменено: ${xpDelta} XP`, 'rose');
+        }
+      }
+
+      function calculateStreak(completedDates) {
+        if (!Array.isArray(completedDates) || completedDates.length === 0) return 0;
+        const set = new Set(completedDates);
+        let streak = 0;
+        let offset = set.has(getTodayISO()) ? 0 : 1;
+        while (set.has(getOffsetISO(offset))) {
+          streak++;
+          offset++;
+        }
+        return streak;
+      }
+
+      function renderHeader() {
+        const { level, currentLevelXp, nextLevelXp, rank } = getLevelInfo(state.character.xp);
+        document.getElementById('header-avatar').textContent = state.character.avatar;
+        document.getElementById('header-char-name').textContent = state.character.name;
+        document.getElementById('header-level-badge').textContent = `Ур. ${level} • ${rank}`;
+        document.getElementById('header-xp-bar').style.width = `${Math.min(100, (currentLevelXp / nextLevelXp) * 100)}%`;
+        document.getElementById('header-xp-text').textContent = `${currentLevelXp} / ${nextLevelXp} XP`;
+
+        document.getElementById('hud-intellect').textContent = state.character.stats.intellect;
+        document.getElementById('hud-discipline').textContent = state.character.stats.discipline;
+        document.getElementById('hud-sport').textContent = state.character.stats.sport;
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.className = `nav-tab flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+            active ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+          }`;
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${state.activeTab}`);
+        });
+      }
+
+      function renderTaskSelectors() {
+        document.querySelectorAll('.task-diff-btn').forEach(btn => {
+          const isSel = btn.dataset.diff === state.selectedDiff;
+          btn.className = `task-diff-btn px-2.5 py-2 rounded-xl border text-left transition ${
+            isSel
+              ? 'bg-indigo-500/20 border-indigo-400 text-white'
+              : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-600'
+          }`;
+        });
+        document.querySelectorAll('.task-stat-btn').forEach(btn => {
+          const isSel = btn.dataset.stat === state.selectedStat;
+          btn.className = `task-stat-btn px-2.5 py-2 rounded-xl border text-center transition ${
+            isSel
+              ? 'bg-indigo-500/20 border-indigo-400 text-white'
+              : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-600'
+          }`;
+        });
+      }
+
+      function renderTasks() {
+        renderTaskSelectors();
+        document.querySelectorAll('.task-filter-btn').forEach(btn => {
+          const active = btn.dataset.filter === state.taskFilter;
+          btn.className = `task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+            active ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          }`;
+        });
+
+        const filtered = state.tasks.filter(t => {
+          if (state.taskFilter === 'active') return !t.completed;
+          if (state.taskFilter === 'done') return t.completed;
+          return true;
+        });
+
+        const doneCount = state.tasks.filter(t => t.completed).length;
+        document.getElementById('tasks-counter').textContent = `Выполнено: ${doneCount} из ${state.tasks.length}`;
+
+        const listEl = document.getElementById('tasks-list');
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Задач в этой категории пока нет. Добавьте новую задачу выше!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(task => {
+          const diff = DIFF_CONFIG[task.difficulty] || DIFF_CONFIG.easy;
+          const st = STAT_CONFIG[task.stat] || STAT_CONFIG.discipline;
+          return `
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${
+              task.completed
+                ? 'bg-slate-900/40 border-slate-800/80 opacity-70'
+                : 'bg-slate-900/80 border-slate-700/70 hover:border-slate-600'
+            }">
+              <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                <button type="button" data-action="toggle-task" data-id="${task.id}" class="mt-0.5 sm:mt-0 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                  task.completed
+                    ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                    : 'border-slate-600 hover:border-indigo-400 bg-slate-950/60'
+                }">
+                  ${task.completed ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold ${task.completed ? 'line-through text-slate-400' : 'text-white'} break-words">
+                    ${escapeHtml(task.title)}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${diff.badgeClass}">
+                      ${diff.label} (+${diff.xp} XP)
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${st.badgeClass}">
+                      ${st.emoji} ${st.label} +${diff.statGain}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" data-action="delete-task" data-id="${task.id}" class="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Удалить задачу">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHabits() {
+        const today = getTodayISO();
+        let doneTodayCount = 0;
+        let bestStreak = 0;
+
+        state.habits.forEach(h => {
+          if (h.completedDates.includes(today)) doneTodayCount++;
+          const s = calculateStreak(h.completedDates);
+          if (s > bestStreak) bestStreak = s;
+        });
+
+        document.getElementById('habits-today-summary').textContent =
+          state.habits.length > 0
+            ? `Сегодня выполнено: ${doneTodayCount} из ${state.habits.length}`
+            : 'Добавьте свою первую ежедневную привычку!';
+        document.getElementById('habits-best-streak').textContent = `${bestStreak} дн.`;
+
+        const listEl = document.getElementById('habits-list');
+        if (state.habits.length === 0) {
+          listEl.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-500">Привычек пока нет. Создайте первую выше!</div>`;
+          return;
+        }
+
+        // Last 7 days (6 days ago -> today)
+        const last7 = [];
+        for (let i = 6; i >= 0; i--) {
+          const iso = getOffsetISO(i);
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const jsDay = d.getDay();
+          const dayLabel = DAYS_SHORT[jsDay === 0 ? 6 : jsDay - 1];
+          last7.push({ iso, dayLabel, isToday: i === 0 });
+        }
+
+        listEl.innerHTML = state.habits.map(habit => {
+          const isDoneToday = habit.completedDates.includes(today);
+          const streak = calculateStreak(habit.completedDates);
+          const diff = DIFF_CONFIG[habit.difficulty] || DIFF_CONFIG.easy;
+          const st = STAT_CONFIG[habit.stat] || STAT_CONFIG.discipline;
+          const dateSet = new Set(habit.completedDates);
+
+          const daysHtml = last7.map(day => {
+            const done = dateSet.has(day.iso);
+            return `
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-[10px] font-medium ${day.isToday ? 'text-amber-400' : 'text-slate-500'}">${day.dayLabel}</span>
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition ${
+                  done
+                    ? 'bg-amber-500 border-amber-400 text-slate-950 shadow-md shadow-amber-500/30'
+                    : day.isToday
+                    ? 'bg-slate-800 border-amber-500/60 text-slate-400'
+                    : 'bg-slate-900 border-slate-800 text-slate-600'
+                }">
+                  ${done ? '🔥' : '•'}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-2 min-w-0 flex-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="text-base font-bold text-white">${escapeHtml(habit.title)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    🔥 Серия: ${streak} дн.
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${st.badgeClass}">
+                    ${st.emoji} ${st.label} +${diff.statGain}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${diff.badgeClass}">
+                    +${diff.xp} XP в день
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between md:justify-end gap-4">
+                <div class="flex items-center gap-1.5">
+                  ${daysHtml}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button type="button" data-action="toggle-habit" data-id="${habit.id}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    isDoneToday
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
+                      : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20'
+                  }">
+                    ${isDoneToday ? 'Выполнено ✓' : 'Выполнить сегодня'}
+                  </button>
+                  <button type="button" data-action="delete-habit" data-id="${habit.id}" class="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Удалить привычку">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSchedule() {
+        const todayIdx = getCurrentDayIndex();
+        const daysBar = document.getElementById('schedule-days-bar');
+        const toggleBtn = document.getElementById('toggle-week-view-btn');
+        toggleBtn.textContent = state.showFullWeek ? 'Показать один день' : 'Показать всю неделю';
+
+        daysBar.innerHTML = DAYS_SHORT.map((name, idx) => {
+          const count = state.schedule.filter(s => Number(s.day) === idx).length;
+          const isSelected = !state.showFullWeek && Number(state.selectedSchedDay) === idx;
+          const isToday = idx === todayIdx;
+          return `
+            <button type="button" data-action="select-sched-day" data-day="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${
+              isSelected
+                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/25'
+                : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+            }">
+              <span>${name}</span>
+              ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400" title="Сегодня"></span>' : ''}
+              ${count > 0 ? `<span class="text-[10px] opacity-75">(${count})</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        const contentEl = document.getElementById('schedule-content');
+        const daysToRender = state.showFullWeek ? [0, 1, 2, 3, 4, 5, 6] : [Number(state.selectedSchedDay)];
+
+        contentEl.innerHTML = `<div class="${state.showFullWeek ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-2.5'}">` +
+          daysToRender.map(dayIdx => {
+            const items = state.schedule
+              .filter(s => Number(s.day) === dayIdx)
+              .sort((a, b) => a.start.localeCompare(b.start));
+
+            const header = state.showFullWeek
+              ? `<div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
+                  <span class="text-sm font-bold text-white">${DAYS_FULL[dayIdx]} ${dayIdx === todayIdx ? '<span class="text-xs text-amber-400 ml-1">(Сегодня)</span>' : ''}</span>
+                  <span class="text-xs text-slate-500">${items.length} дел</span>
+                </div>`
+              : '';
+
+            const body = items.length === 0
+              ? `<div class="text-xs text-slate-500 py-4 text-center">На ${DAYS_FULL[dayIdx].toLowerCase()} пока ничего не запланировано.</div>`
+              : items.map(item => {
+                  const st = STAT_CONFIG[item.stat] || STAT_CONFIG.discipline;
+                  return `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition ${
+                      item.doneToday
+                        ? 'bg-slate-900/40 border-slate-800/80 opacity-70'
+                        : 'bg-slate-900/80 border-slate-700/70'
+                    }">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" data-action="toggle-sched" data-id="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                          item.doneToday ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-600 hover:border-sky-400'
+                        }">
+                          ${item.doneToday ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                        </button>
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-mono font-bold text-sky-400">${escapeHtml(item.start)}–${escapeHtml(item.end)}</span>
+                            <span class="text-sm font-semibold ${item.doneToday ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(item.title)}</span>
+                          </div>
+                          <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${st.badgeClass}">
+                            ${st.emoji} ${st.label} (+15 XP, +2)
+                          </span>
+                        </div>
+                      </div>
+                      <button type="button" data-action="delete-sched" data-id="${item.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition shrink-0">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  `;
+                }).join('');
+
+            return state.showFullWeek
+              ? `<div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800/80">${header}<div class="space-y-2">${body}</div></div>`
+              : body;
+          }).join('') +
+        `</div>`;
+      }
+
+      function renderCharacter() {
+        const { level, rank } = getLevelInfo(state.character.xp);
+        document.getElementById('char-big-avatar').textContent = state.character.avatar;
+        document.getElementById('char-name-input').value = state.character.name;
+        document.getElementById('char-rank-text').textContent = `Уровень ${level} • ${rank} • Всего ${state.character.xp} XP`;
+
+        const stats = state.character.stats;
+        const maxStat = Math.max(20, stats.intellect, stats.discipline, stats.sport);
+
+        document.getElementById('char-stat-intellect').textContent = stats.intellect;
+        document.getElementById('char-bar-intellect').style.width = `${Math.min(100, (stats.intellect / maxStat) * 100)}%`;
+
+        document.getElementById('char-stat-discipline').textContent = stats.discipline;
+        document.getElementById('char-bar-discipline').style.width = `${Math.min(100, (stats.discipline / maxStat) * 100)}%`;
+
+        document.getElementById('char-stat-sport').textContent = stats.sport;
+        document.getElementById('char-bar-sport').style.width = `${Math.min(100, (stats.sport / maxStat) * 100)}%`;
+
+        // Activity log
+        const logEl = document.getElementById('activity-log');
+        if (state.log.length === 0) {
+          logEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Выполните первую задачу или привычку, чтобы начать прокачку!</div>`;
+        } else {
+          logEl.innerHTML = state.log.map(entry => `
+            <div class="flex items-start gap-2 text-xs p-2 rounded-lg bg-slate-900/70 border border-slate-800/80">
+              <span class="text-slate-500 font-mono shrink-0">${escapeHtml(entry.time)}</span>
+              <span class="text-slate-300">${escapeHtml(entry.text)}</span>
+            </div>
+          `).join('');
+        }
+
+        // Radar chart
+        const canvas = document.getElementById('stats-radar-chart');
+        if (canvas && typeof Chart === 'function') {
+          const dataValues = [stats.intellect, stats.discipline, stats.sport];
+          if (radarChart) {
+            radarChart.data.datasets[0].data = dataValues;
+            radarChart.update();
+          } else {
+            radarChart = new Chart(canvas.getContext('2d'), {
+              type: 'radar',
+              data: {
+                labels: ['🧠 Интеллект', '🛡️ Дисциплина', '💪 Спорт'],
+                datasets: [{
+                  label: 'Характеристики',
+                  data: dataValues,
+                  backgroundColor: 'rgba(99, 102, 241, 0.25)',
+                  borderColor: 'rgba(129, 140, 248, 0.9)',
+                  pointBackgroundColor: ['#38bdf8', '#a78bfa', '#34d399'],
+                  pointBorderColor: '#fff',
+                  pointRadius: 5,
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  r: {
+                    min: 0,
+                    suggestedMax: 15,
+                    ticks: { stepSize: 5, color: '#64748b', backdropColor: 'transparent' },
+                    grid: { color: 'rgba(148, 163, 184, 0.15)' },
+                    angleLines: { color: 'rgba(148, 163, 184, 0.15)' },
+                    pointLabels: { color: '#e2e8f0', font: { size: 12, weight: '600' } }
+                  }
+                }
+              }
+            });
+          }
+        }
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderTabs();
+        renderTasks();
+        renderHabits();
+        renderSchedule();
+        renderCharacter();
+        saveState();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.task-diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDiff = btn.dataset.diff;
+          renderTaskSelectors();
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('.task-stat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedStat = btn.dataset.stat;
+          renderTaskSelectors();
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('.task-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.taskFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      document.getElementById('task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('task-title');
+        const title = input.value.trim();
+        if (!title) return;
+        state.tasks.unshift({
+          id: 't_' + Date.now(),
+          title,
+          difficulty: state.selectedDiff,
+          stat: state.selectedStat,
+          completed: false
+        });
+        input.value = '';
+        showToast('Задача добавлена', 'indigo');
+        renderAll();
+      });
+
+      document.getElementById('habit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('habit-title');
+        const title = input.value.trim();
+        if (!title) return;
+        state.habits.unshift({
+          id: 'h_' + Date.now(),
+          title,
+          stat: document.getElementById('habit-stat').value,
+          difficulty: document.getElementById('habit-diff').value,
+          completedDates: []
+        });
+        input.value = '';
+        showToast('Привычка добавлена', 'amber');
+        renderAll();
+      });
+
+      document.getElementById('schedule-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const titleInput = document.getElementById('sched-title');
+        const title = titleInput.value.trim();
+        if (!title) return;
+        const dayVal = Number(document.getElementById('sched-day').value);
+        state.schedule.push({
+          id: 's_' + Date.now(),
+          day: dayVal,
+          start: document.getElementById('sched-start').value || '09:00',
+          end: document.getElementById('sched-end').value || '10:00',
+          title,
+          stat: document.getElementById('sched-stat').value,
+          doneToday: false
+        });
+        state.selectedSchedDay = dayVal;
+        titleInput.value = '';
+        showToast('Добавлено в расписание', 'indigo');
+        renderAll();
+      });
+
+      document.getElementById('toggle-week-view-btn').addEventListener('click', () => {
+        state.showFullWeek = !state.showFullWeek;
+        renderAll();
+      });
+
+      document.getElementById('char-name-input').addEventListener('input', e => {
+        state.character.name = e.target.value.trim() || 'Мой профиль';
+        renderHeader();
+        saveState();
+      });
+
+      document.querySelectorAll('.avatar-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.character.avatar = btn.dataset.avatar;
+          renderAll();
+        });
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('open-reset-btn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        state = createDefaultState();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('Прогресс сброшен до 0', 'rose');
+        renderAll();
+      });
+
+      // Event delegation for dynamic lists
+      document.body.addEventListener('click', e => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        const id = target.dataset.id;
+
+        if (action === 'toggle-task') {
+          const task = state.tasks.find(t => t.id === id);
+          if (!task) return;
+          task.completed = !task.completed;
+          const diff = DIFF_CONFIG[task.difficulty] || DIFF_CONFIG.easy;
+          if (task.completed) {
+            awardPoints(diff.xp, task.stat, diff.statGain, `Задача: ${task.title}`);
+          } else {
+            awardPoints(-diff.xp, task.stat, -diff.statGain, `Отмена задачи: ${task.title}`);
+          }
+          renderAll();
+        } else if (action === 'delete-task') {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          renderAll();
+        } else if (action === 'toggle-habit') {
+          const habit = state.habits.find(h => h.id === id);
+          if (!habit) return;
+          const today = getTodayISO();
+          const idx = habit.completedDates.indexOf(today);
+          const diff = DIFF_CONFIG[habit.difficulty] || DIFF_CONFIG.easy;
+          if (idx === -1) {
+            habit.completedDates.push(today);
+            awardPoints(diff.xp, habit.stat, diff.statGain, `Привычка: ${habit.title}`);
+          } else {
+            habit.completedDates.splice(idx, 1);
+            awardPoints(-diff.xp, habit.stat, -diff.statGain, `Отмена привычки: ${habit.title}`);
+          }
+          renderAll();
+        } else if (action === 'delete-habit') {
+          state.habits = state.habits.filter(h => h.id !== id);
+          renderAll();
+        } else if (action === 'select-sched-day') {
+          state.selectedSchedDay = Number(target.dataset.day);
+          state.showFullWeek = false;
+          document.getElementById('sched-day').value = String(state.selectedSchedDay);
+          renderAll();
+        } else if (action === 'toggle-sched') {
+          const item = state.schedule.find(s => s.id === id);
+          if (!item) return;
+          item.doneToday = !item.doneToday;
+          if (item.doneToday) {
+            awardPoints(15, item.stat, 2, `Расписание: ${item.title}`);
+          } else {
+            awardPoints(-15, item.stat, -2, `Отмена расписания: ${item.title}`);
+          }
+          renderAll();
+        } else if (action === 'delete-sched') {
+          state.schedule = state.schedule.filter(s => s.id !== id);
+          renderAll();
+        }
+      });
+
+      document.getElementById('sched-day').value = String(state.selectedSchedDay);
+      renderAll();
+    })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
